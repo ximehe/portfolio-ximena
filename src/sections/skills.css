@@ -13,6 +13,53 @@
 .skills .scene-character {
   aspect-ratio: 694 / 1075;
 }
+/* Los dedos de la mano que se ve, cada uno gira desde su nudillo. */
+.skills .finger {
+  position: absolute;
+  left: 48.127%;
+  top: 56.558%;
+  width: 14.986%;
+  height: 7.07%;
+  animation: 3.4s ease-in-out infinite;
+}
+.skills .finger:nth-of-type(2) {
+  transform-origin: 47.4% 19.3%;
+  animation-name: type-a;
+}
+.skills .finger:nth-of-type(3) {
+  transform-origin: 41.7% 30.7%;
+  animation-name: type-b;
+}
+.skills .finger:nth-of-type(4) {
+  transform-origin: 31.4% 45.6%;
+  animation-name: type-c;
+}
+.skills .finger:nth-of-type(5) {
+  transform-origin: 17% 63.2%;
+  animation-name: type-d;
+}
+/* Ráfagas de teclas desparejas y una pausa al final, como quien piensa lo que sigue. */
+@keyframes type-a {
+  0%, 9%, 17%, 41%, 49%, 100% { rotate: 0deg; }
+  13% { rotate: -6deg; }
+  45% { rotate: -7deg; }
+}
+@keyframes type-b {
+  0%, 17%, 25%, 57%, 65%, 100% { rotate: 0deg; }
+  21% { rotate: -7deg; }
+  61% { rotate: -5deg; }
+}
+@keyframes type-c {
+  0%, 8%, 33%, 41%, 65%, 73%, 100% { rotate: 0deg; }
+  4% { rotate: -7deg; }
+  37% { rotate: -6deg; }
+  69% { rotate: -7deg; }
+}
+@keyframes type-d {
+  0%, 25%, 33%, 49%, 57%, 100% { rotate: 0deg; }
+  29% { rotate: -9deg; }
+  53% { rotate: -10deg; }
+}
 .skills .scene-copy {
   left: calc(var(--shift) + var(--stage) * 0.056);
   top: auto;
@@ -285,7 +332,7 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .skills .tool {
+  .skills :is(.tool, .finger) {
     animation: none;
   }
 }

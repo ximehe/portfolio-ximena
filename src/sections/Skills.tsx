@@ -1,5 +1,9 @@
 import { type CSSProperties, useState } from 'react'
-import character from '../assets/character/ximena-laptop.webp'
+import finger1 from '../assets/character/dedo-1.webp'
+import finger2 from '../assets/character/dedo-2.webp'
+import finger3 from '../assets/character/dedo-3.webp'
+import finger4 from '../assets/character/dedo-4.webp'
+import character from '../assets/character/laptop-cuerpo.webp'
 import boardLong from '../assets/scenes/tablero-largo.webp'
 import boardTall from '../assets/scenes/tablero-vertical.webp'
 import board from '../assets/scenes/tablero.webp'
@@ -10,6 +14,9 @@ import { boardPlants } from '../effects/plants'
 import Logo from './Logo'
 import './scene.css'
 import './skills.css'
+
+// Del más lejano al más cercano, para que se tapen en orden.
+const fingers = [finger4, finger3, finger2, finger1]
 
 /** `onShow` avisa qué herramienta iluminar en Mis proyectos. */
 export default function Skills({ onShow }: { onShow: (skill: string) => void }) {
@@ -81,6 +88,9 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
             alt="Ilustración de Ximena sentada en una silla, escribiendo en su laptop"
             loading="lazy"
           />
+          {fingers.map((finger) => (
+            <img key={finger} className="finger" src={finger} alt="" />
+          ))}
         </div>
         <Perch wide={[56.5, 17.8]} tall={[78, 94.5]} tilt={74} />
       </div>
