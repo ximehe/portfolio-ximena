@@ -22,12 +22,12 @@ export const journey: Milestone[] = [
     when: '2023 a 2025',
     title: 'Analista de datos',
     place: 'Arbusta',
-    description: 'Dos años de trabajo con datos, en proyectos para Mercado Libre.',
+    description: 'Experiencia profesional trabajando con datos y proyectos para Mercado Libre.',
   },
   {
-    when: 'Hoy',
+    when: '2026 (hoy)',
     title: 'Desarrollo web',
     place: 'Proyectos propios y clientes',
-    description: 'Hago sitios como el de Magnolias y sigo creciendo como desarrolladora.',
+    description: 'Trabajo freelance con XIME.DEV, mi marca: desarrollo y vendo soluciones digitales.',
   },
 ]
