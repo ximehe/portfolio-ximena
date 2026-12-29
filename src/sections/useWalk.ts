@@ -5,15 +5,16 @@ const ARMS = 18 // grados que vuelve cada brazo hacia el cuerpo
 const STEP = 0.36 // largo de un paso, en alturas del personaje
 const RISE = 0.034 // cuánto sube el cuerpo cuando las piernas se juntan
 
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
 /** Hace caminar al personaje según el scroll y planta los carteles a su paso. */
 export function useWalk(section: RefObject<HTMLElement | null>) {
-  const [still, setStill] = useState(reducedMotion.matches)
+  const [still, setStill] = useState(false)
 
   useEffect(() => {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
     const update = () => setStill(reducedMotion.matches)
+    update()
     reducedMotion.addEventListener('change', update)
     return () => reducedMotion.removeEventListener('change', update)
   }, [])

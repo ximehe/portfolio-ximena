@@ -1,34 +1,26 @@
 import body from '../assets/character/saludo-cuerpo.webp'
 import hand from '../assets/character/saludo-mano.webp'
 import cuff from '../assets/character/saludo-puno.webp'
-import studioNightTall from '../assets/scenes/estudio-vertical-noche.webp'
-import studioTall from '../assets/scenes/estudio-vertical.webp'
-import studioNight from '../assets/scenes/estudio-noche.webp'
-import studio from '../assets/scenes/estudio.webp'
 import { useLang } from '../data/lang'
-import { useNight } from '../data/night'
 import { links } from '../data/links'
 import Gaze from '../effects/Gaze'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { studioPlants } from '../effects/plants'
+import Backdrop from './Backdrop'
 import './hero.css'
 
 const TALL = '(max-aspect-ratio: 5/8)'
 
 export default function Hero() {
   const { t } = useLang()
-  const night = useNight()
 
   return (
     <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="stage">
-        <picture>
-          <source media={TALL} srcSet={night ? studioNightTall : studioTall} width={1125} height={2000} />
-          <img className="stage-bg" src={night ? studioNight : studio} width={2000} height={1125} alt="" fetchPriority="high" />
-        </picture>
+        <Backdrop scene="estudio" className="stage-bg" media={{ tall: TALL }} first />
         <Wind painting={studioPlants} className="stage-bg" />
-        <span className="stage-leaf-shadow" />
+        <Backdrop scene="estudio" className="stage-leaf-shadow" media={{ tall: TALL }} />
         <span className="stage-sun" />
         <span className="stage-shadow" />
         <div className="stage-character">

@@ -16,6 +16,7 @@ export default function App() {
   const [tool, setTool] = useState('')
   // Al abrir o recargar con #proyectos, el navegador busca la sección antes de que exista: se la mostramos nosotros.
   useLayoutEffect(() => {
+    delete document.documentElement.dataset.wait
     document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
   }, [])
 

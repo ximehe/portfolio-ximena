@@ -1,14 +1,11 @@
 import { useState } from 'react'
 import character from '../assets/character/ximena-sentada.webp'
-import cornerNightTall from '../assets/scenes/rincon-vertical-noche.webp'
-import cornerTall from '../assets/scenes/rincon-vertical.webp'
-import cornerNight from '../assets/scenes/rincon-noche.webp'
-import corner from '../assets/scenes/rincon.webp'
 import { useLang } from '../data/lang'
 import { useNight } from '../data/night'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { cornerPlants } from '../effects/plants'
+import Backdrop from './Backdrop'
 import './scene.css'
 import './about.css'
 
@@ -22,12 +19,9 @@ export default function About() {
   return (
     <section id="sobre-mi" className="scene about" aria-labelledby="about-title">
       <div className="scene-stage">
-        <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? cornerNightTall : cornerTall} width={1125} height={2000} />
-          <img className="scene-bg" src={night ? cornerNight : corner} width={2000} height={1125} alt="" loading="lazy" />
-        </picture>
+        <Backdrop scene="rincon" className="scene-bg" />
         <Wind painting={cornerPlants} className="scene-bg" />
-        <span className="scene-leaf-shadow" />
+        <Backdrop scene="rincon" className="scene-leaf-shadow" />
         <span className={`about-glow ${lampOn ? 'is-on' : ''}`} />
         <button
           type="button"

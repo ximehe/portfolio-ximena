@@ -2,11 +2,64 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preload" href="/node_modules/@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <title>Ximena Hernández | Portfolio</title>
+    <title>Ximena Hernández | Desarrolladora de software</title>
+    <meta name="description" content="Portfolio de Ximena Hernández, desarrolladora de software y estudiante de Ingeniería en Computación en Uruguay. Proyectos web con React, TypeScript y Next.js." />
+    <meta name="author" content="Ximena Hernández" />
+    <meta name="theme-color" content="#d8bf94" />
+    <link rel="canonical" href="https://portfolio-ximena-blue.vercel.app/" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Lo que se ve al compartir la página. Si cambia el dominio, cambiarlo también en robots.txt y sitemap.xml. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ximena Hernández" />
+    <meta property="og:locale" content="es_UY" />
+    <meta property="og:url" content="https://portfolio-ximena-blue.vercel.app/" />
+    <meta property="og:title" content="Ximena Hernández | Desarrolladora de software" />
+    <meta property="og:description" content="Estudiante de Ingeniería en Computación. Conocé mis proyectos, mi recorrido y con qué trabajo." />
+    <meta property="og:image" content="https://portfolio-ximena-blue.vercel.app/compartir.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ilustración de Ximena saludando en su estudio, junto a su nombre" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://portfolio-ximena-blue.vercel.app/",
+        "inLanguage": "es",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Ximena Hernández",
+          "jobTitle": "Desarrolladora de software",
+          "description": "Desarrolladora de software y estudiante de Ingeniería en Computación.",
+          "url": "https://portfolio-ximena-blue.vercel.app/",
+          "image": "https://portfolio-ximena-blue.vercel.app/compartir.jpg",
+          "affiliation": { "@type": "CollegeOrUniversity", "name": "Universidad de la República" },
+          "knowsAbout": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Supabase", "SQL", "Node.js", "C++"],
+          "sameAs": [
+            "https://github.com/ximehe",
+            "https://www.linkedin.com/in/ximehernandez/",
+            "https://www.instagram.com/xime.dev/"
+          ]
+        }
+      }
+    </script>
+
+    <link rel="preload" href="/src/assets/fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/caveat-brush.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // La página viene escrita en español y de día: si la elección guardada es otra, se muestra recién con ella puesta.
+      try {
+        const root = document.documentElement
+        const night = localStorage.getItem('luz') === 'noche'
+        if (night) root.dataset.light = 'noche'
+        if (night || localStorage.getItem('idioma') === 'en') root.dataset.wait = ''
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

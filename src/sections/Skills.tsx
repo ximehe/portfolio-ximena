@@ -4,21 +4,20 @@ import finger2 from '../assets/character/dedo-2.webp'
 import finger3 from '../assets/character/dedo-3.webp'
 import finger4 from '../assets/character/dedo-4.webp'
 import character from '../assets/character/laptop-cuerpo.webp'
-import boardNightLong from '../assets/scenes/tablero-largo-noche.webp'
-import boardLong from '../assets/scenes/tablero-largo.webp'
-import boardNight from '../assets/scenes/tablero-noche.webp'
-import boardNightTall from '../assets/scenes/tablero-vertical-noche.webp'
-import boardTall from '../assets/scenes/tablero-vertical.webp'
-import board from '../assets/scenes/tablero.webp'
 import { useLang } from '../data/lang'
-import { useNight } from '../data/night'
 import { boardColumns, boardRows, projectsWith, skillGroups } from '../data/skills'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { boardPlants } from '../effects/plants'
+import Backdrop from './Backdrop'
 import Logo from './Logo'
 import './scene.css'
 import './skills.css'
+
+const BOARD = {
+  tall: '(max-aspect-ratio: 1/1) and (min-width: 600px)',
+  long: '(max-aspect-ratio: 1/1)',
+}
 
 // Del más lejano al más cercano, para que se tapen en orden.
 const fingers = [finger4, finger3, finger2, finger1]
@@ -26,7 +25,6 @@ const fingers = [finger4, finger3, finger2, finger1]
 /** `onShow` avisa qué herramienta iluminar en Mis proyectos. */
 export default function Skills({ onShow }: { onShow: (skill: string) => void }) {
   const { t, nameOf } = useLang()
-  const night = useNight()
   const [skill, setSkill] = useState('')
   // Tocar otra vez la elegida la suelta, y se apaga también lo iluminado en Mis proyectos.
   function pick(name: string) {
@@ -43,11 +41,7 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
       </div>
 
       <div className="scene-stage">
-        <picture>
-          <source media="(max-aspect-ratio: 1/1) and (min-width: 600px)" srcSet={night ? boardNightTall : boardTall} width={1125} height={2000} />
-          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? boardNightLong : boardLong} width={1125} height={2984} />
-          <img className="scene-bg" src={night ? boardNight : board} width={2000} height={1125} alt="" loading="lazy" />
-        </picture>
+        <Backdrop scene="tablero" className="scene-bg" media={BOARD} />
         <Wind painting={boardPlants} className="scene-bg" />
 
         <div className="board">
@@ -106,7 +100,7 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
             loading="lazy"
           />
           {fingers.map((finger) => (
-            <img key={finger} className="finger" src={finger} alt="" />
+            <img key={finger} className="finger" src={finger} alt="" loading="lazy" />
           ))}
         </div>
         <Perch wide={[56.5, 17.8]} tall={[78, 94.5]} tilt={74} />

@@ -5,13 +5,13 @@
   font-family: 'Nunito Sans Variable';
   font-weight: 200 1000;
   font-display: block;
-  src: url('../node_modules/@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2') format('woff2');
+  src: url('./assets/fonts/nunito-sans.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Caveat Brush';
   font-weight: 400;
   font-display: block;
-  src: url('../node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2') format('woff2');
+  src: url('./assets/fonts/caveat-brush.woff2') format('woff2');
 }
 
 /* Títulos escritos a pincel, como los dibujos; textos en una letra fácil de leer. */
@@ -21,6 +21,14 @@
   --color-accent: #2b4dff;
   --color-paper: #fff9ef;
   --color-ink: #2b2f45;
+}
+
+/* Quien eligió inglés o noche no ve pasar la versión en español y de día: espera un instante a la suya. */
+[data-wait] #root {
+  visibility: hidden;
+}
+[data-wait][data-light='noche'] body {
+  background: #4f3b31;
 }
 
 @layer base {

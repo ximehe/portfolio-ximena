@@ -5,21 +5,16 @@ import nearArm from '../assets/character/camina-brazo.webp'
 import back from '../assets/character/camina-atras.webp'
 import body from '../assets/character/camina-cuerpo.webp'
 import hair from '../assets/character/camina-pelo.webp'
-import gardenNightTall from '../assets/scenes/jardin-vertical-noche.webp'
-import gardenTall from '../assets/scenes/jardin-vertical.webp'
-import gardenNight from '../assets/scenes/jardin-noche.webp'
-import garden from '../assets/scenes/jardin.webp'
 import { useLang } from '../data/lang'
-import { useNight } from '../data/night'
 import { journey } from '../data/journey'
 import { useWalk } from './useWalk'
 import Perch from '../effects/Perch'
+import Backdrop from './Backdrop'
 import './scene.css'
 import './journey.css'
 
 export default function Journey() {
   const { t } = useLang()
-  const night = useNight()
   const section = useRef<HTMLElement>(null)
   useWalk(section)
 
@@ -27,10 +22,7 @@ export default function Journey() {
     <section ref={section} id="recorrido" className="journey" aria-labelledby="journey-title">
       <div className="scene journey-view">
       <div className="scene-stage">
-        <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? gardenNightTall : gardenTall} width={1125} height={2000} />
-          <img className="scene-bg" src={night ? gardenNight : garden} width={2000} height={1125} alt="" loading="lazy" />
-        </picture>
+        <Backdrop scene="jardin" className="scene-bg" />
       </div>
 
       <div className="scene-copy">
@@ -52,12 +44,12 @@ export default function Journey() {
         <Perch wide={[150, 22]} tall={[125, 6]} floating />
         <div className="walker-turn">
           <div className="walker-body">
-            <img src={hair} alt="" />
-            <img className="walker-far-arm" src={farArm} alt="" />
-            <img className="walker-back" src={back} alt="" />
-            <img className="walker-front" src={front} alt="" />
-            <img src={body} alt="" />
-            <img className="walker-near-arm" src={nearArm} alt="" />
+            <img src={hair} alt="" loading="lazy" />
+            <img className="walker-far-arm" src={farArm} alt="" loading="lazy" />
+            <img className="walker-back" src={back} alt="" loading="lazy" />
+            <img className="walker-front" src={front} alt="" loading="lazy" />
+            <img src={body} alt="" loading="lazy" />
+            <img className="walker-near-arm" src={nearArm} alt="" loading="lazy" />
           </div>
         </div>
       </div>

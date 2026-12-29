@@ -6,6 +6,7 @@ export type Text = [es: string, en: string]
 
 const setting = createSetting<Lang>('idioma', ['es', 'en'], (lang) => {
   document.documentElement.lang = lang
+  document.title = `Ximena Hernández | ${lang === 'es' ? 'Desarrolladora de software' : 'Software developer'}`
 })
 export const setLang = setting.set
 

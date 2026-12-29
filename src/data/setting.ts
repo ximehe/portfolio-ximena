@@ -9,7 +9,7 @@ export function createSetting<T extends string>(key: string, values: readonly [T
   } catch {
     // Sin permiso para guardar, la página abre siempre con el primer valor.
   }
-  apply(current)
+  if (typeof document !== 'undefined') apply(current)
 
   function subscribe(listener: () => void) {
     listeners.add(listener)
@@ -19,7 +19,7 @@ export function createSetting<T extends string>(key: string, values: readonly [T
   }
 
   return {
-    use: () => useSyncExternalStore(subscribe, () => current),
+    use: () => useSyncExternalStore(subscribe, () => current, () => values[0]),
     set(value: T) {
       current = value
       apply(value)
