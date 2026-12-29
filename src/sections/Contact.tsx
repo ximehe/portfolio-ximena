@@ -3,6 +3,7 @@ import emptyHands from '../assets/character/carta-vacia.webp'
 import character from '../assets/character/ximena-carta.webp'
 import doorTall from '../assets/scenes/entrada-vertical.webp'
 import door from '../assets/scenes/entrada.webp'
+import { copyText } from '../data/copyText'
 import { links } from '../data/links'
 import Perch from '../effects/Perch'
 import Logo from './Logo'
@@ -22,7 +23,7 @@ export default function Contact() {
 
   async function copyEmail() {
     try {
-      await navigator.clipboard.writeText(links.email)
+      await copyText(links.email)
       setMessage('Listo, ya lo tenés copiado.')
       setSending(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     } catch {

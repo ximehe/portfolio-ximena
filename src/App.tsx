@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { useLeaf } from './effects/useLeaf'
 import About from './sections/About'
 import Contact from './sections/Contact'
@@ -13,6 +13,11 @@ export default function App() {
   useLeaf()
   // La herramienta elegida en el tablero, para iluminar los proyectos donde se usó.
   const [tool, setTool] = useState('')
+  // Al abrir o recargar con #proyectos, el navegador busca la sección antes de que exista: se la mostramos nosotros.
+  useLayoutEffect(() => {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <>
       <Menu />
