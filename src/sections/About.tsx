@@ -48,14 +48,18 @@ export default function About() {
       <div className="scene-copy">
         <h2 id="about-title">Un poco sobre mí</h2>
         <p>
-          Soy estudiante de Ingeniería en Computación en la Universidad de la República, en Uruguay, y me dedico al
-          desarrollo web, sobre todo a frontend.
+          Soy estudiante de <strong>Ingeniería en Computación</strong> en la Universidad de la República y
+          desarrolladora en formación, con experiencia profesional en tecnología y análisis de datos.
         </p>
         <p>
-          Antes trabajé dos años como analista de datos en Arbusta, en proyectos para Mercado Libre. Mi trabajo era
-          encontrar errores e inconsistencias y ayudar a resolverlos.
+          Durante dos años trabajé como <strong>analista de datos</strong> en proyectos para Mercado Libre, donde
+          desarrollé habilidades de análisis, resolución de problemas, atención al detalle y trabajo en equipo.
         </p>
-        <p>Hoy pongo esa misma atención en cada página que hago, para proyectos propios y para clientes reales.</p>
+        <p>
+          Actualmente estoy enfocada en el <strong>desarrollo de software</strong>, especialmente en tecnologías web. A
+          través de proyectos personales y trabajos para <strong>clientes reales</strong>, continúo fortaleciendo mis
+          conocimientos y aprendiendo nuevas tecnologías para crecer como desarrolladora.
+        </p>
       </div>
     </section>
   )

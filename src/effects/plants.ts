@@ -1,5 +1,6 @@
-import deskBackTall from '../assets/scenes/escritorio-vertical-fondo.webp'
-import deskBack from '../assets/scenes/escritorio-fondo.webp'
+import boardBackLong from '../assets/scenes/tablero-largo-fondo.webp'
+import boardBackTall from '../assets/scenes/tablero-vertical-fondo.webp'
+import boardBack from '../assets/scenes/tablero-fondo.webp'
 import studioBackTall from '../assets/scenes/estudio-vertical-fondo.webp'
 import studioBack from '../assets/scenes/estudio-fondo.webp'
 import wallBackTall from '../assets/scenes/galeria-vertical-fondo.webp'
@@ -15,7 +16,8 @@ import cornerBack from '../assets/scenes/rincon-fondo.webp'
 export type Plant = [x: number, y: number, halfWidth: number, height: number]
 /** `back` trae dos imágenes apiladas: arriba lo que hay detrás de las plantas, abajo su silueta. */
 type View = { back: string; plants: Plant[] }
-export type Painting = { wide: View; tall: View }
+/** `long` es para una pintura vertical muy alargada, si la escena tiene una. */
+export type Painting = { wide: View; tall: View; long?: View }
 
 export const studioPlants: Painting = {
   wide: {
@@ -62,21 +64,16 @@ export const cornerPlants: Painting = {
     ],
   },
 }
-export const deskPlants: Painting = {
+export const boardPlants: Painting = {
   wide: {
-    back: deskBack,
+    back: boardBack,
     plants: [
-      [94.2, 75, 6, 20],
-      [83.2, 54, 3, 5.5],
+      [94.2, 74.5, 6, 19.5],
+      [83.1, 54.6, 3, 6],
     ],
   },
-  tall: {
-    back: deskBackTall,
-    plants: [
-      [91, 77.5, 11, 12],
-      [71, 66, 6, 4],
-    ],
-  },
+  tall: { back: boardBackTall, plants: [[92, 72.4, 12, 14.5]] },
+  long: { back: boardBackLong, plants: [[92, 81.5, 12, 9.8]] },
 }
 export const wallPlants: Painting = {
   wide: { back: wallBack, plants: [[6, 71, 13, 48]] },

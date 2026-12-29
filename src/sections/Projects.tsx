@@ -3,6 +3,7 @@ import character from '../assets/character/ximena-presentando.webp'
 import wallTall from '../assets/scenes/galeria-vertical.webp'
 import wall from '../assets/scenes/galeria.webp'
 import { type Project, type ProjectKind, projects } from '../data/projects'
+import { projectsWith } from '../data/skills'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { wallPlants } from '../effects/plants'
@@ -25,10 +26,11 @@ function Picture({ project }: { project: Project }) {
   return <img src={project.image} alt="" loading="lazy" className={project.logo ? 'is-logo' : undefined} />
 }
 
-export default function Projects() {
+export default function Projects({ tool, onClear }: { tool: string; onClear: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const gallery = useRef<HTMLUListElement>(null)
   const [current, setCurrent] = useState(projects[0])
+  const lit = tool ? projectsWith(tool) : projects
 
   // Cada cuadro se cuelga la primera vez que entra en pantalla.
   useEffect(() => {
@@ -60,11 +62,21 @@ export default function Projects() {
       <div className="projects-head">
         <h2 id="projects-title">Mis proyectos</h2>
         <p>Trabajos para clientes, ideas propias y proyectos de la facultad. Tocá un cuadro para ver los detalles.</p>
+        {tool && (
+          <p className="projects-tool">
+            <span>
+              Iluminados: los hechos con <strong>{tool}</strong>.
+            </span>
+            <button type="button" onClick={onClear}>
+              Ver todos
+            </button>
+          </p>
+        )}
       </div>
 
       <ul ref={gallery} className="gallery">
         {projects.map((project, index) => (
-          <li key={project.slug}>
+          <li key={project.slug} data-lit={lit.includes(project)}>
             <button type="button" className="frame" data-kind={project.kind} onClick={() => open(project)} aria-haspopup="dialog">
               <span className="picture">
                 <svg className="cord" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">

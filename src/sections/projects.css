@@ -58,6 +58,33 @@
   line-height: 1.55;
 }
 
+.projects-head .projects-tool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  max-width: none;
+}
+.projects-tool button {
+  padding: 0.4rem 1.1rem;
+  border-radius: 99px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.projects-tool button:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+.gallery [data-lit='false'] .frame:not(:hover, :focus-visible) {
+  filter: brightness(0.72) saturate(0.5);
+  opacity: 0.5;
+}
+.gallery:has([data-lit='false']) [data-lit='true'] .frame::after {
+  opacity: 1;
+}
+
 /* Pared: dos cuadros principales, tres medianos y tres junto al personaje. */
 .gallery {
   position: relative;

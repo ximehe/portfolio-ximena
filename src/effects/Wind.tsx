@@ -119,7 +119,8 @@ export default function Wind({ painting, className }: { painting: Painting; clas
       if (!program) return false
       // La imagen cambia al girar el celular: ahí se cargan sus propias plantas.
       if (source !== image.currentSrc) {
-        view = image.naturalHeight > image.naturalWidth ? painting.tall : painting.wide
+        const ratio = image.naturalHeight / image.naturalWidth
+        view = ratio > 2 && painting.long ? painting.long : ratio > 1 ? painting.tall : painting.wide
         if (back.getAttribute('src') !== view.back) back.src = view.back
         if (!back.complete || !back.naturalWidth) return false
         source = image.currentSrc
