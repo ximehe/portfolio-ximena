@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import character from '../assets/character/ximena-presentando.webp'
-import galleryTall from '../assets/scenes/galeria-vertical.webp'
-import gallery from '../assets/scenes/galeria.webp'
+import wallTall from '../assets/scenes/galeria-vertical.webp'
+import wall from '../assets/scenes/galeria.webp'
 import { type Project, type ProjectKind, projects } from '../data/projects'
 import './projects.css'
 
@@ -23,7 +23,28 @@ function Picture({ project }: { project: Project }) {
 
 export default function Projects() {
   const dialog = useRef<HTMLDialogElement>(null)
+  const gallery = useRef<HTMLUListElement>(null)
   const [current, setCurrent] = useState(projects[0])
+
+  // Cada cuadro se cuelga la primera vez que entra en pantalla.
+  useEffect(() => {
+    const list = gallery.current!
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, order) => {
+            ;(target as HTMLElement).style.setProperty('--wait', `${order * 0.16}s`)
+            target.classList.add('is-hung')
+            observer.unobserve(target)
+          })
+      },
+      { threshold: 0.3 },
+    )
+    list.classList.add('is-live')
+    for (const item of list.children) observer.observe(item)
+    return () => observer.disconnect()
+  }, [])
 
   function open(project: Project) {
     setCurrent(project)
@@ -37,7 +58,7 @@ export default function Projects() {
         <p>Trabajos para clientes, ideas propias y proyectos de la facultad. Tocá un cuadro para ver los detalles.</p>
       </div>
 
-      <ul className="gallery">
+      <ul ref={gallery} className="gallery">
         {projects.map((project) => (
           <li key={project.slug}>
             <button type="button" className="frame" onClick={() => open(project)} aria-haspopup="dialog">
@@ -55,8 +76,8 @@ export default function Projects() {
 
       <div className="projects-stage">
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={galleryTall} width={1125} height={2000} />
-          <img className="projects-bg" src={gallery} width={2000} height={1125} alt="" loading="lazy" />
+          <source media="(max-aspect-ratio: 1/1)" srcSet={wallTall} width={1125} height={2000} />
+          <img className="projects-bg" src={wall} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
         <span className="projects-shadow" />
         <img

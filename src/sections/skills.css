@@ -22,8 +22,8 @@
   gap: clamp(0.7rem, 1.9svh, 1.3rem);
 }
 .skills-list dt {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 1.7vw, 1.65rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.51rem, 1.97vw, 1.91rem);
   line-height: 1.2;
 }
 .skills-names {
@@ -81,8 +81,8 @@
   animation: monitor-on 0.35s ease-out;
 }
 .monitor strong {
-  font-family: var(--font-serif);
-  font-size: calc(var(--stage) * 0.0145);
+  font-family: var(--font-display);
+  font-size: calc(var(--stage) * 0.0168);
   font-weight: 400;
 }
 .monitor span {
@@ -136,8 +136,8 @@
 .pinned-title {
   background: var(--color-accent);
   color: #fff;
-  font-family: var(--font-serif);
-  font-size: calc(var(--stage) * 0.017);
+  font-family: var(--font-display);
+  font-size: calc(var(--stage) * 0.0197);
 }
 .pinned figcaption {
   overflow: hidden;
@@ -154,8 +154,8 @@
   width: 12%;
   padding: 1.6% 1%;
   background: #f6dc86;
-  font-family: var(--font-serif);
-  font-size: calc(var(--stage) * 0.0145);
+  font-family: var(--font-display);
+  font-size: calc(var(--stage) * 0.0168);
   line-height: 1.25;
   text-align: center;
 }

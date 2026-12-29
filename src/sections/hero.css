@@ -109,10 +109,9 @@
   top: 17%;
 }
 .hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(3.2rem, min(7.2vw, 14svh), 8.4rem);
+  font-family: var(--font-display);
+  font-size: clamp(3.71rem, min(8.35vw, 16.24svh), 9.74rem);
   line-height: 0.94;
-  letter-spacing: -0.02em;
 }
 .hero-cta {
   display: inline-block;
@@ -214,7 +213,7 @@
     right: 20px;
   }
   .hero-title {
-    font-size: clamp(3rem, 15.5vw, 7rem);
+    font-size: clamp(3.4rem, 18vw, 8rem);
   }
   .hero-cta {
     margin-top: 1rem;
@@ -272,7 +271,7 @@
     line-height: 1.5;
   }
   .hero-title {
-    font-size: clamp(2.8rem, 14.5vw, 4.4rem);
+    font-size: clamp(3.2rem, 17vw, 5.1rem);
   }
 }
 @media (max-width: 640px) {

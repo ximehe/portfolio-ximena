@@ -1,8 +1,9 @@
 @import 'tailwindcss';
 
+/* Títulos escritos a pincel, como los dibujos; textos en una letra fácil de leer. */
 @theme {
-  --font-serif: 'DM Serif Display', Georgia, serif;
-  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Caveat Brush', 'Comic Sans MS', cursive;
+  --font-sans: 'Nunito Sans Variable', system-ui, sans-serif;
   --color-accent: #2b4dff;
   --color-paper: #fff9ef;
   --color-ink: #2b2f45;

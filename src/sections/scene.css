@@ -72,10 +72,9 @@
 }
 .scene-copy h2 {
   margin-bottom: 1.4rem;
-  font-family: var(--font-serif);
-  font-size: clamp(2.4rem, min(4.6vw, 9svh), 4.8rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.78rem, min(5.34vw, 10.44svh), 5.57rem);
   line-height: 1;
-  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .scene-copy p {

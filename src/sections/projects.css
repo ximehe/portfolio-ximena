@@ -20,10 +20,9 @@
   padding: clamp(72px, 9vh, 104px) 5vw 0;
 }
 .projects-head h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(2.6rem, 5.4vw, 5.6rem);
+  font-family: var(--font-display);
+  font-size: clamp(3.02rem, 6.26vw, 6.5rem);
   line-height: 1;
-  letter-spacing: -0.02em;
 }
 .projects-head p {
   max-width: 46ch;
@@ -67,8 +66,8 @@
   transform-origin: 50% -24px;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Clavo */
-.picture::before {
+/* Clavo: queda fijo en la pared mientras el cuadro se mueve. */
+.frame::before {
   content: '';
   position: absolute;
   left: 50%;
@@ -100,8 +99,55 @@
 .picture-title {
   background: #2b4dff;
   color: #fff;
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 3.4vw, 3.4rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.09rem, 3.94vw, 3.94rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .is-live li:not(.is-hung) :is(.picture, .plaque) {
+    opacity: 0;
+  }
+  .is-hung .picture {
+    animation: hang 1.5s var(--wait) both;
+  }
+  .is-hung .plaque {
+    animation: plaque-in 0.4s calc(var(--wait) + 0.45s) both;
+  }
+}
+/* Cae hasta el clavo y se balancea cada vez menos. */
+@keyframes hang {
+  from {
+    opacity: 0;
+    translate: 0 -46px;
+    rotate: 5deg;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  16% {
+    opacity: 1;
+    translate: 0 5px;
+    rotate: 4deg;
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    translate: 0;
+    rotate: -2.8deg;
+    animation-timing-function: ease-in-out;
+  }
+  56% {
+    rotate: 1.7deg;
+    animation-timing-function: ease-in-out;
+  }
+  76% {
+    rotate: -0.8deg;
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+@keyframes plaque-in {
+  from {
+    opacity: 0;
+  }
 }
 .plaque {
   display: block;
@@ -110,13 +156,13 @@
 }
 .plaque strong {
   display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.33rem, 1.74vw, 1.74rem);
   font-weight: 400;
   line-height: 1.15;
 }
 .gallery li:nth-child(-n + 2) .plaque strong {
-  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+  font-size: clamp(1.74rem, 2.55vw, 2.55rem);
 }
 .frame:focus-visible {
   outline: 3px solid var(--color-accent);
@@ -218,8 +264,8 @@
 }
 .sheet-text h3 {
   margin: 4px 0 16px;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 3.2vw, 3rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.32rem, 3.71vw, 3.48rem);
   line-height: 1.05;
   text-wrap: balance;
 }

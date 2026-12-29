@@ -45,7 +45,7 @@ export default function Hero() {
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 px-5 py-5 sm:px-[5vw]">
-        <span className="font-serif text-xl sm:text-2xl">Ximena Hernández</span>
+        <span className="font-display text-2xl sm:text-3xl">Ximena Hernández</span>
         <nav aria-label="Enlaces" className="flex items-center gap-6 font-semibold">
           <a className="hero-link" href={links.github}>GitHub</a>
           <a className="hero-link" href={links.linkedin}>LinkedIn</a>
