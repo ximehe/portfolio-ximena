@@ -1,25 +1,26 @@
+import type { Text } from './lang'
 import { type Project, projects } from './projects'
 
 export interface SkillGroup {
-  title: string
+  title: Text
   skills: string[]
 }
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: 'Frontend',
+    title: ['Frontend', 'Frontend'],
     skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS', 'Bootstrap', 'Leaflet'],
   },
   {
-    title: 'Datos y backend',
+    title: ['Datos y backend', 'Data and backend'],
     skills: ['Supabase', 'SQL', 'APIs REST', 'Node.js', 'Excel'],
   },
   {
-    title: 'Programación',
+    title: ['Programación', 'Programming'],
     skills: ['C++', 'Orientación a objetos'],
   },
   {
-    title: 'Herramientas',
+    title: ['Herramientas', 'Tools'],
     skills: ['Git', 'GitHub', 'GitLab', 'Vite', 'Vercel', 'VS Code'],
   },
 ]

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import character from '../assets/character/ximena-presentando.webp'
 import wallTall from '../assets/scenes/galeria-vertical.webp'
 import wall from '../assets/scenes/galeria.webp'
+import { type Text, useLang } from '../data/lang'
 import { type Project, type ProjectKind, projects } from '../data/projects'
 import { projectsWith } from '../data/skills'
 import Perch from '../effects/Perch'
@@ -10,15 +11,11 @@ import { wallPlants } from '../effects/plants'
 import Vine from './Vine'
 import './projects.css'
 
-const kindLabels: Record<ProjectKind, string> = {
-  client: 'Cliente real',
-  brand: 'Mi marca',
-  personal: 'Personal',
-  academic: 'Académico',
-}
-
-function kindOf(project: Project) {
-  return project.team ? `${kindLabels[project.kind]}, en equipo` : kindLabels[project.kind]
+const kindLabels: Record<ProjectKind, Text> = {
+  client: ['Cliente real', 'Real client'],
+  brand: ['Mi marca', 'My brand'],
+  personal: ['Personal', 'Personal'],
+  academic: ['Académico', 'Academic'],
 }
 
 function Picture({ project }: { project: Project }) {
@@ -27,6 +24,7 @@ function Picture({ project }: { project: Project }) {
 }
 
 export default function Projects({ tool, onClear }: { tool: string; onClear: () => void }) {
+  const { t, nameOf } = useLang()
   const dialog = useRef<HTMLDialogElement>(null)
   const gallery = useRef<HTMLUListElement>(null)
   const [current, setCurrent] = useState(projects[0])
@@ -52,6 +50,11 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
     return () => observer.disconnect()
   }, [])
 
+  function kindOf({ kind, team }: Project) {
+    const label = t(...kindLabels[kind])
+    return team ? `${label}, ${t('en equipo', 'team project')}` : label
+  }
+
   function open(project: Project) {
     setCurrent(project)
     dialog.current?.showModal()
@@ -60,15 +63,20 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
   return (
     <section id="proyectos" className="projects" aria-labelledby="projects-title">
       <div className="projects-head">
-        <h2 id="projects-title">Mis proyectos</h2>
-        <p>Trabajos para clientes, ideas propias y proyectos de la facultad. Tocá un cuadro para ver los detalles.</p>
+        <h2 id="projects-title">{t('Mis proyectos', 'My projects')}</h2>
+        <p>
+          {t(
+            'Trabajos para clientes, ideas propias y proyectos de la facultad. Tocá un cuadro para ver los detalles.',
+            'Client work, my own ideas and university projects. Tap a frame to see the details.',
+          )}
+        </p>
         {tool && (
           <p className="projects-tool">
             <span>
-              Iluminados: los hechos con <strong>{tool}</strong>.
+              {t('Iluminados: los hechos con', 'Lit up: the ones made with')} <strong>{nameOf(tool)}</strong>.
             </span>
             <button type="button" onClick={onClear}>
-              Ver todos
+              {t('Ver todos', 'See all')}
             </button>
           </p>
         )}
@@ -92,7 +100,7 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
                 {index === 1 && <Perch wide={[90, 0]} tilt={70} />}
               </span>
               <span className="plaque">
-                <strong>{project.title}</strong>
+                <strong>{nameOf(project.title)}</strong>
                 <span>{kindOf(project)}</span>
               </span>
             </button>
@@ -112,7 +120,10 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
           src={character}
           width={669}
           height={1089}
-          alt="Ilustración de Ximena presentando los cuadros de la pared"
+          alt={t(
+            'Ilustración de Ximena presentando los cuadros de la pared',
+            'Illustration of Ximena presenting the frames on the wall',
+          )}
           loading="lazy"
         />
         <Perch wide={[88.5, 62.6]} tall={[88, 65.8]} tilt={80} />
@@ -131,25 +142,25 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
           </div>
           <div className="sheet-text">
             <p className="sheet-kind">{kindOf(current)}</p>
-            <h3 id="sheet-title">{current.title}</h3>
-            <p>{current.description}</p>
+            <h3 id="sheet-title">{nameOf(current.title)}</h3>
+            <p>{t(...current.description)}</p>
             <p className="sheet-tech">
-              <strong>Hecho con</strong> {current.technologies.join(', ')}
+              <strong>{t('Hecho con', 'Made with')}</strong> {current.technologies.map(nameOf).join(', ')}
             </p>
             <div className="sheet-links">
               {current.demo && (
                 <a className="is-main" href={current.demo} target="_blank" rel="noopener noreferrer">
-                  Ver el sitio
+                  {t('Ver el sitio', 'Visit the site')}
                 </a>
               )}
               {current.repository && (
                 <a href={current.repository} target="_blank" rel="noopener noreferrer">
-                  Ver el código
+                  {t('Ver el código', 'See the code')}
                 </a>
               )}
             </div>
           </div>
-          <button type="button" className="sheet-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}>
+          <button type="button" className="sheet-close" aria-label={t('Cerrar', 'Close')} onClick={() => dialog.current?.close()}>
             <svg viewBox="0 0 20 20" aria-hidden="true">
               <path d="M4 4l12 12M16 4L4 16" />
             </svg>

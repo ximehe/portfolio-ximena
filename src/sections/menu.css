@@ -46,6 +46,29 @@
 .menu-toggle {
   display: none;
 }
+/* Español o inglés */
+.menu-extras {
+  display: flex;
+  align-items: center;
+  margin-left: 5px;
+  padding-left: 8px;
+  border-left: 2px solid #d9b98a;
+}
+.menu-lang {
+  display: flex;
+  padding: 2px;
+  border: 1.5px solid #3a2113;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.menu-lang [data-on] {
+  padding: 1px 7px;
+  border-radius: 4px;
+}
+.menu-lang [data-on='true'] {
+  background: #7d4826;
+  color: #fff;
+}
 @media (hover: hover) {
   .menu-rooms a:not([aria-current]):hover {
     background: #f0d6a6;
@@ -97,6 +120,20 @@
   }
   .menu-rooms a {
     padding: 9px 12px;
+  }
+  .menu-extras {
+    margin: 6px 0 0;
+    padding: 10px 12px 2px;
+    border: 0;
+    border-top: 2px solid #d9b98a;
+  }
+  .menu-lang {
+    font-size: 1rem;
+  }
+  .menu-lang [data-on] {
+    min-width: 48px;
+    padding: 6px 10px;
+    text-align: center;
   }
 }
 

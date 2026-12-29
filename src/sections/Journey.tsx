@@ -7,6 +7,7 @@ import body from '../assets/character/camina-cuerpo.webp'
 import hair from '../assets/character/camina-pelo.webp'
 import gardenTall from '../assets/scenes/jardin-vertical.webp'
 import garden from '../assets/scenes/jardin.webp'
+import { useLang } from '../data/lang'
 import { journey } from '../data/journey'
 import { useWalk } from './useWalk'
 import Perch from '../effects/Perch'
@@ -14,6 +15,7 @@ import './scene.css'
 import './journey.css'
 
 export default function Journey() {
+  const { t } = useLang()
   const section = useRef<HTMLElement>(null)
   useWalk(section)
 
@@ -28,20 +30,20 @@ export default function Journey() {
       </div>
 
       <div className="scene-copy">
-        <h2 id="journey-title">Mi recorrido</h2>
+        <h2 id="journey-title">{t('Mi recorrido', 'My journey')}</h2>
         <ol className="signs">
           {journey.map((step) => (
-            <li key={step.when} className="sign">
-              <p className="sign-when">{step.when}</p>
-              <h3>{step.title}</h3>
-              <p className="sign-place">{step.place}</p>
-              <p>{step.description}</p>
+            <li key={step.when[0]} className="sign">
+              <p className="sign-when">{t(...step.when)}</p>
+              <h3>{t(...step.title)}</h3>
+              <p className="sign-place">{t(...step.place)}</p>
+              <p>{t(...step.description)}</p>
             </li>
           ))}
         </ol>
       </div>
 
-      <div className="walker" role="img" aria-label="Ilustración de Ximena caminando con una mochila por el jardín">
+      <div className="walker" role="img" aria-label={t('Ilustración de Ximena caminando con una mochila por el jardín', 'Illustration of Ximena walking through the garden with a backpack')}>
         <span className="walker-shadow" />
         <Perch wide={[150, 22]} tall={[125, 6]} floating />
         <div className="walker-turn">

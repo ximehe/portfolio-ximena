@@ -2,6 +2,7 @@ import { useState } from 'react'
 import character from '../assets/character/ximena-sentada.webp'
 import cornerTall from '../assets/scenes/rincon-vertical.webp'
 import corner from '../assets/scenes/rincon.webp'
+import { useLang } from '../data/lang'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { cornerPlants } from '../effects/plants'
@@ -9,6 +10,7 @@ import './scene.css'
 import './about.css'
 
 export default function About() {
+  const { t } = useLang()
   const [lampOn, setLampOn] = useState(false)
 
   return (
@@ -24,7 +26,7 @@ export default function About() {
         <button
           type="button"
           className="about-lamp"
-          aria-label="Luz de la lámpara"
+          aria-label={t('Luz de la lámpara', 'Lamp light')}
           aria-pressed={lampOn}
           onClick={() => setLampOn((on) => !on)}
         />
@@ -34,7 +36,10 @@ export default function About() {
             src={character}
             width={753}
             height={1088}
-            alt="Ilustración de Ximena sentada en la alfombra con una taza entre las manos"
+            alt={t(
+              'Ilustración de Ximena sentada en la alfombra con una taza entre las manos',
+              'Illustration of Ximena sitting on the rug, holding a mug',
+            )}
             loading="lazy"
           />
           <svg className="about-steam" viewBox="0 0 60 80" aria-hidden="true">
@@ -46,20 +51,39 @@ export default function About() {
       </div>
 
       <div className="scene-copy">
-        <h2 id="about-title">Un poco sobre mí</h2>
-        <p>
-          Soy estudiante de <strong>Ingeniería en Computación</strong> en la Universidad de la República y
-          desarrolladora en formación, con experiencia profesional en tecnología y análisis de datos.
-        </p>
-        <p>
-          Durante dos años trabajé como <strong>analista de datos</strong> en proyectos para Mercado Libre, donde
-          desarrollé habilidades de análisis, resolución de problemas, atención al detalle y trabajo en equipo.
-        </p>
-        <p>
-          Actualmente estoy enfocada en el <strong>desarrollo de software</strong>, especialmente en tecnologías web. A
-          través de proyectos personales y trabajos para <strong>clientes reales</strong>, continúo fortaleciendo mis
-          conocimientos y aprendiendo nuevas tecnologías para crecer como desarrolladora.
-        </p>
+        <h2 id="about-title">{t('Un poco sobre mí', 'A bit about me')}</h2>
+        {t(
+          <>
+            <p>
+              Soy estudiante de <strong>Ingeniería en Computación</strong> en la Universidad de la República y
+              desarrolladora en formación, con experiencia profesional en tecnología y análisis de datos.
+            </p>
+            <p>
+              Durante dos años trabajé como <strong>analista de datos</strong> en proyectos para Mercado Libre, donde
+              desarrollé habilidades de análisis, resolución de problemas, atención al detalle y trabajo en equipo.
+            </p>
+            <p>
+              Actualmente estoy enfocada en el <strong>desarrollo de software</strong>, especialmente en tecnologías web. A
+              través de proyectos personales y trabajos para <strong>clientes reales</strong>, continúo fortaleciendo mis
+              conocimientos y aprendiendo nuevas tecnologías para crecer como desarrolladora.
+            </p>
+          </>,
+          <>
+            <p>
+              I'm a <strong>Computer Engineering</strong> student at Universidad de la República and a developer in
+              training, with professional experience in technology and data analysis.
+            </p>
+            <p>
+              For two years I worked as a <strong>data analyst</strong> on projects for Mercado Libre, where I developed
+              skills in analysis, problem solving, attention to detail and teamwork.
+            </p>
+            <p>
+              I'm currently focused on <strong>software development</strong>, especially web technologies. Through
+              personal projects and work for <strong>real clients</strong>, I keep strengthening my knowledge and
+              learning new technologies to grow as a developer.
+            </p>
+          </>,
+        )}
       </div>
     </section>
   )

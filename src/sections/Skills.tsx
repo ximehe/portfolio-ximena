@@ -7,6 +7,7 @@ import character from '../assets/character/laptop-cuerpo.webp'
 import boardLong from '../assets/scenes/tablero-largo.webp'
 import boardTall from '../assets/scenes/tablero-vertical.webp'
 import board from '../assets/scenes/tablero.webp'
+import { useLang } from '../data/lang'
 import { boardColumns, boardRows, projectsWith, skillGroups } from '../data/skills'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
@@ -20,6 +21,7 @@ const fingers = [finger4, finger3, finger2, finger1]
 
 /** `onShow` avisa qué herramienta iluminar en Mis proyectos. */
 export default function Skills({ onShow }: { onShow: (skill: string) => void }) {
+  const { t, nameOf } = useLang()
   const [skill, setSkill] = useState('')
   // Tocar otra vez la elegida la suelta, y se apaga también lo iluminado en Mis proyectos.
   function pick(name: string) {
@@ -32,7 +34,7 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
   return (
     <section id="habilidades" className="scene skills" aria-labelledby="skills-title">
       <div className="scene-copy">
-        <h2 id="skills-title">Con qué trabajo</h2>
+        <h2 id="skills-title">{t('Con qué trabajo', 'What I work with')}</h2>
       </div>
 
       <div className="scene-stage">
@@ -46,14 +48,14 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
         <div className="board">
           <div className="board-tools" style={{ '--cols': boardColumns(), '--rows': boardRows() } as CSSProperties}>
             {skillGroups.map((group) => (
-              <div key={group.title} className="board-group">
-                <h3>{group.title}</h3>
+              <div key={group.title[0]} className="board-group">
+                <h3>{t(...group.title)}</h3>
                 <ul>
                   {group.skills.map((name) => (
                     <li key={name}>
                       <button type="button" className="tool" aria-pressed={name === skill} onClick={() => pick(name)}>
                         <Logo name={name} />
-                        <span>{name}</span>
+                        <span>{nameOf(name)}</span>
                       </button>
                     </li>
                   ))}
@@ -66,16 +68,23 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
         <div className="tool-note" role="status">
           {skill ? (
             <>
-              <strong>{skill}</strong>
-              <p>{count === 0 ? 'En mi caja de herramientas.' : `La usé en ${count} ${count === 1 ? 'proyecto' : 'proyectos'}.`}</p>
+              <strong>{nameOf(skill)}</strong>
+              <p>
+                {count === 0
+                  ? t('En mi caja de herramientas.', 'In my toolbox.')
+                  : t(
+                      `La usé en ${count} ${count === 1 ? 'proyecto' : 'proyectos'}.`,
+                      `Used in ${count} ${count === 1 ? 'project' : 'projects'}.`,
+                    )}
+              </p>
               {count > 0 && (
                 <a href="#proyectos" onClick={() => onShow(skill)}>
-                  {count === 1 ? 'Ver cuál' : 'Ver cuáles'}
+                  {count === 1 ? t('Ver cuál', 'See which one') : t('Ver cuáles', 'See which ones')}
                 </a>
               )}
             </>
           ) : (
-            <p>Elegí una herramienta y te cuento dónde la usé.</p>
+            <p>{t('Elegí una herramienta y te cuento dónde la usé.', "Pick a tool and I'll tell you where I used it.")}</p>
           )}
         </div>
 
@@ -85,7 +94,10 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
             src={character}
             width={694}
             height={1075}
-            alt="Ilustración de Ximena sentada en una silla, escribiendo en su laptop"
+            alt={t(
+              'Ilustración de Ximena sentada en una silla, escribiendo en su laptop',
+              'Illustration of Ximena sitting on a chair, typing on her laptop',
+            )}
             loading="lazy"
           />
           {fingers.map((finger) => (

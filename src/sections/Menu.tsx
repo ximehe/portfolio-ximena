@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { setLang, type Text, useLang } from '../data/lang'
 import './menu.css'
 
-const rooms = [
-  { id: 'inicio', name: 'Inicio' },
-  { id: 'sobre-mi', name: 'Sobre mí' },
-  { id: 'habilidades', name: 'Habilidades' },
-  { id: 'proyectos', name: 'Proyectos' },
-  { id: 'recorrido', name: 'Recorrido' },
-  { id: 'contacto', name: 'Contacto' },
+const rooms: { id: string; name: Text }[] = [
+  { id: 'inicio', name: ['Inicio', 'Home'] },
+  { id: 'sobre-mi', name: ['Sobre mí', 'About me'] },
+  { id: 'habilidades', name: ['Habilidades', 'Skills'] },
+  { id: 'proyectos', name: ['Proyectos', 'Projects'] },
+  { id: 'recorrido', name: ['Recorrido', 'Journey'] },
+  { id: 'contacto', name: ['Contacto', 'Contact'] },
 ]
 
 export default function Menu() {
+  const { lang, t } = useLang()
   const menu = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const [current, setCurrent] = useState(0)
@@ -47,8 +50,16 @@ export default function Menu() {
     }
   }, [open])
 
+  // Los textos no miden igual en los dos idiomas: el ambiente que se está mirando queda en su lugar.
+  function switchLang() {
+    const room = document.getElementById(rooms[current].id)!
+    const top = room.getBoundingClientRect().top
+    flushSync(() => setLang(lang === 'es' ? 'en' : 'es'))
+    scrollBy({ top: room.getBoundingClientRect().top - top, behavior: 'instant' })
+  }
+
   return (
-    <nav ref={menu} className="menu" aria-label="Secciones" data-swing={current % 2} data-open={open}>
+    <nav ref={menu} className="menu" aria-label={t('Secciones', 'Sections')} data-swing={current % 2} data-open={open}>
       <button
         ref={toggle}
         type="button"
@@ -57,8 +68,8 @@ export default function Menu() {
         aria-controls="menu-rooms"
         onClick={() => setOpen(!open)}
       >
-        <span className="sr-only">Menú, estás en </span>
-        {rooms[current].name}
+        <span className="sr-only">{t('Menú, estás en', 'Menu, you are in')} </span>
+        {t(...rooms[current].name)}
         <svg viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
           <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
         </svg>
@@ -67,10 +78,21 @@ export default function Menu() {
         {rooms.map((room, index) => (
           <li key={room.id}>
             <a href={`#${room.id}`} aria-current={index === current ? 'location' : undefined} onClick={() => setOpen(false)}>
-              {room.name}
+              {t(...room.name)}
             </a>
           </li>
         ))}
+        <li className="menu-extras">
+          <button type="button" className="menu-lang" lang={t('en', 'es')} onClick={switchLang}>
+            <span className="sr-only">{t('Switch to English', 'Cambiar a español')}</span>
+            <span aria-hidden="true" data-on={lang === 'es'}>
+              ES
+            </span>
+            <span aria-hidden="true" data-on={lang === 'en'}>
+              EN
+            </span>
+          </button>
+        </li>
       </ul>
     </nav>
   )

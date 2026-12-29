@@ -4,6 +4,7 @@ import character from '../assets/character/ximena-carta.webp'
 import doorTall from '../assets/scenes/entrada-vertical.webp'
 import door from '../assets/scenes/entrada.webp'
 import { copyText } from '../data/copyText'
+import { type Text, useLang } from '../data/lang'
 import { links } from '../data/links'
 import Perch from '../effects/Perch'
 import Logo from './Logo'
@@ -17,17 +18,23 @@ const channels = [
   { name: 'Mi CV', detail: 'PDF', href: links.cv },
 ]
 
+const messages: Record<string, Text> = {
+  copied: ['Listo, ya lo tenés copiado.', 'Done, it is copied.'],
+  failed: ['No se pudo copiar. Seleccioná la dirección de arriba.', 'It could not be copied. Please select the address above.'],
+}
+
 export default function Contact() {
+  const { t } = useLang()
   const [message, setMessage] = useState('')
   const [sending, setSending] = useState(false)
 
   async function copyEmail() {
     try {
       await copyText(links.email)
-      setMessage('Listo, ya lo tenés copiado.')
+      setMessage('copied')
       setSending(!matchMedia('(prefers-reduced-motion: reduce)').matches)
     } catch {
-      setMessage('No se pudo copiar. Seleccioná la dirección de arriba.')
+      setMessage('failed')
     }
   }
 
@@ -45,7 +52,10 @@ export default function Contact() {
             src={character}
             width={586}
             height={1070}
-            alt="Ilustración de Ximena en la puerta de su casa, con una carta en las manos"
+            alt={t(
+              'Ilustración de Ximena en la puerta de su casa, con una carta en las manos',
+              'Illustration of Ximena at her front door, holding a letter',
+            )}
             loading="lazy"
           />
           {/* Al copiar el email, la carta sale de las manos y entra en el buzón. */}
@@ -68,16 +78,21 @@ export default function Contact() {
       </div>
 
       <div className="scene-copy">
-        <h2 id="contact-title">¿Hablamos?</h2>
-        <p>Si tenés un proyecto, una propuesta de trabajo o ganas de saludar, escribime.</p>
+        <h2 id="contact-title">{t('¿Hablamos?', "Let's talk")}</h2>
+        <p>
+          {t(
+            'Si tenés un proyecto, una propuesta de trabajo o ganas de saludar, escribime.',
+            'If you have a project, a job offer or just want to say hi, write to me.',
+          )}
+        </p>
         <a className="contact-email" href={`mailto:${links.email}`}>
           {links.email}
         </a>
         <button type="button" className="contact-copy" onClick={copyEmail}>
-          Copiar email
+          {t('Copiar email', 'Copy email')}
         </button>
         <p className="contact-status" role="status">
-          {message}
+          {message && t(...messages[message])}
         </p>
         <ul className="contact-links">
           {channels.map((channel) => (
@@ -85,7 +100,7 @@ export default function Contact() {
               <a href={channel.href} target="_blank" rel="noopener noreferrer">
                 <Logo name={channel.name} />
                 <span>
-                  <strong>{channel.name}</strong>
+                  <strong>{channel.name === 'Mi CV' ? t('Mi CV', 'My CV') : channel.name}</strong>
                   {channel.detail}
                 </span>
               </a>
