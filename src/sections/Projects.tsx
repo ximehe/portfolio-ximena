@@ -1,0 +1,111 @@
+import { useRef, useState } from 'react'
+import character from '../assets/character/ximena-presentando.webp'
+import galleryTall from '../assets/scenes/galeria-vertical.webp'
+import gallery from '../assets/scenes/galeria.webp'
+import { type Project, type ProjectKind, projects } from '../data/projects'
+import './projects.css'
+
+const kindLabels: Record<ProjectKind, string> = {
+  client: 'Cliente real',
+  brand: 'Mi marca',
+  personal: 'Personal',
+  academic: 'Académico',
+}
+
+function kindOf(project: Project) {
+  return project.team ? `${kindLabels[project.kind]}, en equipo` : kindLabels[project.kind]
+}
+
+function Picture({ project }: { project: Project }) {
+  if (!project.image) return <span className="picture-title">{project.title}</span>
+  return <img src={project.image} alt="" loading="lazy" className={project.logo ? 'is-logo' : undefined} />
+}
+
+export default function Projects() {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const [current, setCurrent] = useState(projects[0])
+
+  function open(project: Project) {
+    setCurrent(project)
+    dialog.current?.showModal()
+  }
+
+  return (
+    <section id="proyectos" className="projects" aria-labelledby="projects-title">
+      <div className="projects-head">
+        <h2 id="projects-title">Mis proyectos</h2>
+        <p>Trabajos para clientes, ideas propias y proyectos de la facultad. Tocá un cuadro para ver los detalles.</p>
+      </div>
+
+      <ul className="gallery">
+        {projects.map((project) => (
+          <li key={project.slug}>
+            <button type="button" className="frame" onClick={() => open(project)} aria-haspopup="dialog">
+              <span className="picture">
+                <Picture project={project} />
+              </span>
+              <span className="plaque">
+                <strong>{project.title}</strong>
+                <span>{kindOf(project)}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="projects-stage">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcSet={galleryTall} width={1125} height={2000} />
+          <img className="projects-bg" src={gallery} width={2000} height={1125} alt="" loading="lazy" />
+        </picture>
+        <span className="projects-shadow" />
+        <img
+          className="projects-character"
+          src={character}
+          width={669}
+          height={1089}
+          alt="Ilustración de Ximena presentando los cuadros de la pared"
+          loading="lazy"
+        />
+      </div>
+
+      <dialog
+        ref={dialog}
+        className="sheet"
+        aria-labelledby="sheet-title"
+        onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
+      >
+        <div className="sheet-body">
+          <div className="sheet-picture">
+            <Picture project={current} />
+          </div>
+          <div className="sheet-text">
+            <p className="sheet-kind">{kindOf(current)}</p>
+            <h3 id="sheet-title">{current.title}</h3>
+            <p>{current.description}</p>
+            <p className="sheet-tech">
+              <strong>Hecho con</strong> {current.technologies.join(', ')}
+            </p>
+            <div className="sheet-links">
+              {current.demo && (
+                <a className="is-main" href={current.demo} target="_blank" rel="noopener noreferrer">
+                  Ver el sitio
+                </a>
+              )}
+              {current.repository && (
+                <a href={current.repository} target="_blank" rel="noopener noreferrer">
+                  Ver el código
+                </a>
+              )}
+            </div>
+          </div>
+          <button type="button" className="sheet-close" aria-label="Cerrar" onClick={() => dialog.current?.close()}>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M4 4l12 12M16 4L4 16" />
+            </svg>
+          </button>
+        </div>
+      </dialog>
+    </section>
+  )
+}

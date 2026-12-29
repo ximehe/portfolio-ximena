@@ -115,6 +115,7 @@
   letter-spacing: -0.02em;
 }
 .hero-cta {
+  display: inline-block;
   margin-top: 1.75rem;
   padding: 0.95rem 1.7rem;
   border-radius: 99px;

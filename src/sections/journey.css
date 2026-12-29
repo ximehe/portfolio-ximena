@@ -1,0 +1,206 @@
+/* La sección es más alta que la pantalla: ese scroll extra es el que hace caminar. */
+.journey {
+  position: relative;
+  height: 320svh;
+}
+.journey-view {
+  --stage-h: calc(var(--stage) * 0.5625);
+  /* Altura del borde del sendero: ahí se clavan los carteles. */
+  --ground: calc(var(--stage-h) * 0.17);
+  --post: calc(var(--stage-h) * 0.24);
+  position: sticky;
+  top: 0;
+  background: #9fd3f0;
+}
+.journey-view .scene-copy {
+  inset: 8% 3vw var(--ground);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  max-width: none;
+}
+.journey-view h2 {
+  text-align: center;
+}
+
+.walker {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  bottom: calc(var(--stage-h) * 0.05);
+  height: calc(var(--stage-h) * 0.36);
+  aspect-ratio: 585 / 1096;
+  /* Sin animación queda parada en el centro. */
+  transform: translateX(calc(50vw - 50%));
+  pointer-events: none;
+}
+.walker-turn {
+  height: 100%;
+  transition: transform 0.25s ease-out;
+}
+.is-returning .walker-turn {
+  transform: scaleX(-1);
+}
+.walker-body {
+  position: relative;
+  height: 100%;
+}
+.walker-body img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.walker-back {
+  transform-origin: 65.8% 65.7%;
+}
+.walker-front {
+  transform-origin: 48.7% 65.7%;
+}
+.walker-far-arm {
+  transform-origin: 76.6% 40.1%;
+}
+.walker-near-arm {
+  transform-origin: 43.4% 40.6%;
+}
+.walker-shadow {
+  position: absolute;
+  inset: auto 8% -3%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(84 44 20 / 0.7), rgb(84 44 20 / 0));
+}
+
+.signs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.2vw, 20px);
+}
+.sign {
+  position: relative;
+  /* El poste asoma por debajo del cartel. */
+  margin-bottom: var(--post);
+  padding: clamp(12px, 1.3vw, 20px);
+  border: 2px solid #3a2113;
+  border-radius: 6px;
+  background: #fbeed3;
+  box-shadow:
+    inset 0 0 0 5px #b5713f,
+    inset 0 0 0 7px #3a2113,
+    0 10px 14px -8px rgb(40 50 20 / 0.6);
+}
+.sign:nth-child(odd) {
+  rotate: -0.8deg;
+}
+.sign:nth-child(even) {
+  rotate: 0.7deg;
+}
+.is-walking .sign:not(.is-planted) {
+  opacity: 0;
+}
+.is-walking .is-planted {
+  animation: plant 0.55s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes plant {
+  from {
+    opacity: 0;
+    transform: translateY(-90px) rotate(-5deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(12px) rotate(2deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+}
+.sign::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 100%;
+  width: 18px;
+  height: var(--post);
+  margin-left: -9px;
+  border: 2px solid #3a2113;
+  border-top: 0;
+  background: linear-gradient(90deg, #b5713f, #8a5029);
+}
+.journey-view .sign p {
+  margin: 0;
+  font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+  line-height: 1.4;
+}
+.sign h3 {
+  margin: 2px 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.2rem, 1.6vw, 1.6rem);
+  line-height: 1.1;
+}
+.journey-view .sign .sign-when,
+.journey-view .sign .sign-place {
+  font-weight: 700;
+}
+.journey-view .sign .sign-place {
+  margin-bottom: 0.6rem;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .journey {
+    height: auto;
+  }
+  .journey-view {
+    --stage-h: 177.78vw;
+    position: relative;
+    background: linear-gradient(#8fcbee, #b9e0f5);
+  }
+  .journey-view .scene-copy {
+    inset: auto;
+    display: block;
+    z-index: 2;
+  }
+  .journey-view h2 {
+    text-align: left;
+  }
+  .journey-view .scene-stage {
+    margin-top: -72vw;
+  }
+  .walker {
+    bottom: calc(var(--stage-h) * 0.04);
+  }
+  /* En vertical, los cuatro carteles comparten un solo poste. */
+  .signs {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .signs::before {
+    content: '';
+    position: absolute;
+    left: 34px;
+    top: 10px;
+    bottom: -66vw;
+    width: 18px;
+    border: 2px solid #3a2113;
+    background: linear-gradient(90deg, #b5713f, #8a5029);
+  }
+  .sign {
+    margin: 0;
+    padding: 18px 20px;
+  }
+  .sign::after {
+    display: none;
+  }
+  .journey-view .sign p {
+    font-size: 1.05rem;
+  }
+  .sign h3 {
+    font-size: 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey {
+    height: auto;
+  }
+}

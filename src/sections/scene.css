@@ -1,0 +1,125 @@
+.scene {
+  --stage: max(100vw, calc(max(100svh, 620px) * 16 / 9));
+  /* Si sobra ancho, se recorta la ventana de la izquierda antes que el texto. */
+  --shift: max(calc(100vw - var(--stage)), calc(var(--stage) * -0.15));
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #d9bd90;
+}
+/* Viga de madera: separa los ambientes como en una casa en corte. */
+.scene::before {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  inset: 0 0 auto;
+  height: 20px;
+  border-block: 2px solid #3a2113;
+  background: linear-gradient(#a8683a, #7d4826);
+}
+
+.scene-stage {
+  position: absolute;
+  left: var(--shift);
+  bottom: 0;
+  width: var(--stage);
+  aspect-ratio: 16 / 9;
+}
+.scene-stage > span,
+.scene-character {
+  position: absolute;
+}
+.scene-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.scene-leaf-shadow {
+  inset: 0;
+  background: var(--bg) 0 0 / 100% 100%;
+  mask-image: radial-gradient(16% 24% at var(--leaves), #000 45%, transparent);
+  animation: shadow-drift 8s ease-in-out infinite alternate;
+}
+.scene-character {
+  left: var(--x);
+  bottom: var(--y);
+  height: var(--h);
+  transform-origin: 50% 100%;
+  animation: breathe 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+.scene-character img {
+  width: 100%;
+  height: 100%;
+}
+.scene-shadow {
+  left: var(--sx);
+  bottom: var(--sy);
+  width: var(--sw);
+  height: var(--sh);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(84 44 20 / 0.8), rgb(84 44 20 / 0));
+  mix-blend-mode: multiply;
+}
+
+.scene-copy {
+  position: absolute;
+  z-index: 5;
+  top: 13%;
+  max-width: 34rem;
+}
+.scene-copy h2 {
+  margin-bottom: 1.4rem;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, min(4.6vw, 9svh), 4.8rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.scene-copy p {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.scene-copy p + p {
+  margin-top: 1rem;
+}
+
+/* Pantallas verticales: el texto va primero y la pared del dibujo se funde detrás. */
+@media (max-aspect-ratio: 1/1) {
+  .scene {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #d0ae7e;
+  }
+  .scene-copy {
+    position: relative;
+    inset: auto;
+    order: -1;
+    max-width: 38rem;
+    padding: 64px 20px 0;
+  }
+  .scene-stage {
+    position: relative;
+    inset: auto;
+    flex: none;
+    width: 100%;
+    margin-top: -60vw;
+    aspect-ratio: 9 / 16;
+  }
+  .scene-bg {
+    mask-image: linear-gradient(transparent 24%, #000 37%);
+  }
+  .scene-leaf-shadow {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-stage * {
+    animation: none !important;
+  }
+}

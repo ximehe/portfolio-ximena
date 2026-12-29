@@ -15,6 +15,8 @@ export interface Project {
   description: string
   technologies: string[]
   image?: string
+  /** La imagen es un logo: se muestra entera, sin recortar. */
+  logo?: boolean
   repository?: string
   demo?: string
   team?: boolean
@@ -99,6 +101,7 @@ export const projects: Project[] = [
       'Gestión de usuarios y viajes, desarrollada en equipo con programación orientada a objetos, estructuras de datos y patrones de diseño.',
     technologies: ['C++', 'POO', 'Git'],
     image: fingRide,
+    logo: true,
     repository: 'https://gitlab.fing.edu.uy/santiago.montero/aplicacion-de-gestion-de-viajes-c',
   },
 ]

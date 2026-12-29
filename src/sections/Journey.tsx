@@ -1,0 +1,59 @@
+import { useRef } from 'react'
+import front from '../assets/character/camina-adelante.webp'
+import farArm from '../assets/character/camina-brazo-atras.webp'
+import nearArm from '../assets/character/camina-brazo.webp'
+import back from '../assets/character/camina-atras.webp'
+import body from '../assets/character/camina-cuerpo.webp'
+import hair from '../assets/character/camina-pelo.webp'
+import gardenTall from '../assets/scenes/jardin-vertical.webp'
+import garden from '../assets/scenes/jardin.webp'
+import { journey } from '../data/journey'
+import { useWalk } from './useWalk'
+import './scene.css'
+import './journey.css'
+
+export default function Journey() {
+  const section = useRef<HTMLElement>(null)
+  useWalk(section)
+
+  return (
+    <section ref={section} id="recorrido" className="journey" aria-labelledby="journey-title">
+      <div className="scene journey-view">
+      <div className="scene-stage">
+        <picture>
+          <source media="(max-aspect-ratio: 1/1)" srcSet={gardenTall} width={1125} height={2000} />
+          <img className="scene-bg" src={garden} width={2000} height={1125} alt="" loading="lazy" />
+        </picture>
+      </div>
+
+      <div className="scene-copy">
+        <h2 id="journey-title">Mi recorrido</h2>
+        <ol className="signs">
+          {journey.map((step) => (
+            <li key={step.when} className="sign">
+              <p className="sign-when">{step.when}</p>
+              <h3>{step.title}</h3>
+              <p className="sign-place">{step.place}</p>
+              <p>{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="walker" role="img" aria-label="Ilustración de Ximena caminando con una mochila por el jardín">
+        <span className="walker-shadow" />
+        <div className="walker-turn">
+          <div className="walker-body">
+            <img src={hair} alt="" />
+            <img className="walker-far-arm" src={farArm} alt="" />
+            <img className="walker-back" src={back} alt="" />
+            <img className="walker-front" src={front} alt="" />
+            <img src={body} alt="" />
+            <img className="walker-near-arm" src={nearArm} alt="" />
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  )
+}

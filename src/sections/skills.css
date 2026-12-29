@@ -1,0 +1,54 @@
+.skills {
+  --bg: url('../assets/scenes/escritorio.webp');
+  --leaves: 16% 22%;
+  --x: 51.5%;
+  --y: 3.8%;
+  --h: 56%;
+  --sx: 52%;
+  --sy: 2.4%;
+  --sw: 21%;
+  --sh: 6.4%;
+}
+.skills .scene-character {
+  aspect-ratio: 694 / 1075;
+}
+.skills .scene-copy {
+  left: 5vw;
+  width: calc(var(--shift) + var(--stage) * 0.5 - 5vw);
+  max-width: 40rem;
+}
+.skills-list {
+  display: grid;
+  gap: clamp(0.7rem, 1.9svh, 1.3rem);
+}
+.skills-list dt {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 1.7vw, 1.65rem);
+  line-height: 1.2;
+}
+.skills-names {
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+  font-weight: 650;
+  line-height: 1.45;
+}
+.skills-context {
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+  line-height: 1.45;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .skills {
+    background: #dcbe92;
+    --x: 24%;
+    --y: 4.6%;
+    --h: 34%;
+    --sx: 25%;
+    --sy: 3.8%;
+    --sw: 40%;
+    --sh: 3.8%;
+  }
+  .skills .scene-copy {
+    inset: auto;
+    width: auto;
+  }
+}

@@ -50,7 +50,7 @@ export default function Hero() {
           <a className="hero-link" href={links.github}>GitHub</a>
           <a className="hero-link" href={links.linkedin}>LinkedIn</a>
           <a className="hero-link" href={links.cv} download>CV</a>
-          <a className="rounded-full bg-ink px-5 py-2.5 text-white transition-colors hover:bg-black" href={`mailto:${links.email}`}>
+          <a className="rounded-full bg-ink px-5 py-2.5 text-white transition-colors hover:bg-black" href="#contacto">
             Escribime
           </a>
         </nav>
@@ -66,9 +66,9 @@ export default function Hero() {
         <p className="mt-4 max-w-[36ch] text-[1.05rem] leading-relaxed font-medium lg:mt-6 lg:text-xl">
           Desarrolladora, creadora y soñadora. Convierto ideas en experiencias digitales, un proyecto a la vez.
         </p>
-        <button type="button" className="hero-cta">
+        <a href="#sobre-mi" className="hero-cta">
           Explorá mi mundo <span aria-hidden="true">✦</span>
-        </button>
+        </a>
       </div>
     </section>
   )
