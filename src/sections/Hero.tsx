@@ -4,6 +4,7 @@ import cuff from '../assets/character/saludo-puno.webp'
 import studioTall from '../assets/scenes/estudio-vertical.webp'
 import studio from '../assets/scenes/estudio.webp'
 import { links } from '../data/links'
+import Gaze from '../effects/Gaze'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { studioPlants } from '../effects/plants'
@@ -31,6 +32,7 @@ export default function Hero() {
             height={1122}
             alt="Ilustración de Ximena, con rulos y lentes, saludando con la mano"
           />
+          <Gaze />
           <img className="character-hand" src={hand} alt="" />
           <img className="character-cuff" src={cuff} alt="" />
         </div>
@@ -53,8 +55,13 @@ export default function Hero() {
           <br />
           Hernández
         </h1>
-        <p className="mt-4 max-w-[36ch] text-[1.05rem] leading-relaxed font-medium lg:mt-6 lg:text-xl">
-          Desarrolladora, creadora y soñadora. Convierto ideas en experiencias digitales, un proyecto a la vez.
+        <p className="hero-role">
+          Desarrolladora de software
+          <br />y estudiante de Ingeniería en Computación.
+        </p>
+        <p className="hero-text">
+          Me gusta convertir ideas en aplicaciones web funcionales, aprender nuevas tecnologías y seguir creciendo a
+          través de proyectos reales.
         </p>
         <a href="#sobre-mi" className="hero-cta">
           Explorá mi mundo <span aria-hidden="true">✦</span>

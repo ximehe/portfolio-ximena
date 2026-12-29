@@ -1,5 +1,19 @@
 @import 'tailwindcss';
 
+/* Se piden desde index.html, antes que nada. Con `block` nunca se ve otra letra mientras cargan. */
+@font-face {
+  font-family: 'Nunito Sans Variable';
+  font-weight: 200 1000;
+  font-display: block;
+  src: url('../node_modules/@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Caveat Brush';
+  font-weight: 400;
+  font-display: block;
+  src: url('../node_modules/@fontsource/caveat-brush/files/caveat-brush-latin-400-normal.woff2') format('woff2');
+}
+
 /* Títulos escritos a pincel, como los dibujos; textos en una letra fácil de leer. */
 @theme {
   --font-display: 'Caveat Brush', 'Comic Sans MS', cursive;
