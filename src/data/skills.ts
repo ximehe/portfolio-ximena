@@ -1,29 +1,37 @@
+import { type Project, projects } from './projects'
+
 export interface SkillGroup {
   title: string
   skills: string[]
-  /** Dónde se usaron: reemplaza a los niveles o porcentajes. */
-  context: string
 }
 
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Frontend',
     skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML', 'CSS', 'Tailwind CSS'],
-    context: 'Es lo que más uso: está en Magnolias, XIME.DEV y Weather App.',
   },
   {
     title: 'Datos y backend',
     skills: ['Supabase', 'SQL', 'APIs REST', 'Node.js', 'Excel'],
-    context: 'Supabase en Magnolias, y dos años de trabajo con datos en Arbusta.',
   },
   {
     title: 'Programación',
     skills: ['C++', 'Orientación a objetos'],
-    context: 'En la facultad, por ejemplo en Fing Ride Sharing.',
   },
   {
     title: 'Herramientas',
     skills: ['Git', 'GitHub', 'Vite', 'Vercel', 'VS Code'],
-    context: 'Las de todos los días.',
   },
 ]
+
+/** Proyectos donde se usó cada herramienta, deducidos de los datos de cada proyecto. */
+export function projectsWith(skill: string): Project[] {
+  return projects.filter((project) => {
+    if (skill === 'Git') return Boolean(project.repository)
+    if (skill === 'GitHub') return project.repository?.includes('github.com')
+    if (skill === 'Vercel') return project.demo?.includes('vercel.app')
+    if (skill === 'Orientación a objetos') return project.technologies.includes('POO')
+    if (skill === 'APIs REST') return project.technologies.includes('Open-Meteo API')
+    return project.technologies.includes(skill)
+  })
+}
