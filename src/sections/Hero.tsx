@@ -14,7 +14,7 @@ const TALL = '(max-aspect-ratio: 5/8)'
 
 export default function Hero() {
   return (
-    <section className="hero" aria-labelledby="hero-title">
+    <section id="inicio" className="hero" aria-labelledby="hero-title">
       <div className="stage">
         <picture>
           <source media={TALL} srcSet={studioTall} width={1125} height={2000} />
@@ -44,15 +44,12 @@ export default function Hero() {
         </div>
       </div>
 
-      <header className="relative z-10 flex items-center justify-between gap-4 px-5 py-5 sm:px-[5vw]">
-        <span className="font-display text-2xl sm:text-3xl">Ximena Hernández</span>
-        <nav aria-label="Enlaces" className="flex items-center gap-6 font-semibold">
+      <header className="relative z-10 flex items-center justify-between gap-4 py-5 pr-[calc(4vw+140px)] sm:pr-[calc(4vw+180px)] pl-5 sm:pl-[5vw] xl:pr-[5vw]">
+        <span className="font-display text-2xl whitespace-nowrap sm:text-3xl">Ximena Hernández</span>
+        <nav aria-label="Enlaces" className="hidden items-center gap-6 rounded-full bg-[#fbeed3]/90 px-5 py-2 font-semibold sm:flex">
           <a className="hero-link" href={links.github}>GitHub</a>
           <a className="hero-link" href={links.linkedin}>LinkedIn</a>
           <a className="hero-link" href={links.cv} download>CV</a>
-          <a className="rounded-full bg-ink px-5 py-2.5 text-white transition-colors hover:bg-black" href="#contacto">
-            Escribime
-          </a>
         </nav>
       </header>
 

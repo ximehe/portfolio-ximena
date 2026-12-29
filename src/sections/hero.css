@@ -274,11 +274,6 @@
     font-size: clamp(3.2rem, 17vw, 5.1rem);
   }
 }
-@media (max-width: 640px) {
-  .hero-link {
-    display: none;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .stage * {
     animation: none !important;

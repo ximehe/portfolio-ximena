@@ -13,7 +13,7 @@
   background: #9fd3f0;
 }
 .journey-view .scene-copy {
-  inset: 8% 3vw var(--ground);
+  inset: max(8%, 78px) 3vw var(--ground);
   display: flex;
   flex-direction: column;
   justify-content: space-between;

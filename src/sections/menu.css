@@ -1,0 +1,140 @@
+/* Cartel colgado del techo, con el mismo marco de madera que los del recorrido. */
+.menu {
+  position: fixed;
+  z-index: 20;
+  top: 12px;
+  left: 50%;
+  translate: -50% 0;
+  transform-origin: 50% -12px;
+  font-weight: 700;
+}
+/* Sogas */
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: -14px 28px auto;
+  height: 16px;
+  border-inline: 3px solid #6b3f20;
+}
+.menu-rooms,
+.menu-toggle {
+  position: relative;
+  border: 2px solid #3a2113;
+  border-radius: 8px;
+  background: #fbeed3;
+  box-shadow:
+    inset 0 0 0 4px #b5713f,
+    inset 0 0 0 5.5px #3a2113,
+    0 8px 14px -6px rgb(58 33 19 / 0.55);
+}
+.menu-rooms {
+  display: flex;
+  gap: 2px;
+  padding: 9px 11px;
+}
+.menu-rooms a {
+  display: block;
+  padding: 3px 11px;
+  border-radius: 5px;
+  white-space: nowrap;
+  transition: background-color 0.2s, color 0.2s;
+}
+.menu-rooms [aria-current] {
+  background: var(--color-accent);
+  color: #fff;
+}
+.menu-toggle {
+  display: none;
+}
+@media (hover: hover) {
+  .menu-rooms a:not([aria-current]):hover {
+    background: #f0d6a6;
+  }
+}
+.menu :focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Sin lugar para la fila: el cartel dice dónde estás y se despliega. */
+@media (max-width: 1279px) {
+  .menu {
+    left: auto;
+    right: max(16px, 4vw);
+    translate: none;
+  }
+  .menu::before {
+    inset-inline: 22px;
+  }
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-left: auto;
+    padding: 0 20px;
+    cursor: pointer;
+  }
+  .menu-toggle svg {
+    transition: rotate 0.2s;
+  }
+  [data-open='true'] .menu-toggle svg {
+    rotate: 180deg;
+  }
+  .menu-rooms {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    flex-direction: column;
+    min-width: 190px;
+    padding: 12px;
+    transform-origin: 80% 0;
+    transition: opacity 0.18s ease-out, scale 0.18s ease-out, visibility 0.18s;
+  }
+  [data-open='false'] .menu-rooms {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.95;
+  }
+  .menu-rooms a {
+    padding: 9px 12px;
+  }
+}
+
+/* Se hamaca un poquito cada vez que cambiás de ambiente. */
+@media (prefers-reduced-motion: no-preference) {
+  .menu[data-swing='0'] {
+    animation: swing-even 0.9s ease-in-out;
+  }
+  .menu[data-swing='1'] {
+    animation: swing-odd 0.9s ease-in-out;
+  }
+}
+/* Son iguales: al alternar el nombre, la animación vuelve a empezar. */
+@keyframes swing-even {
+  25% {
+    rotate: 1.4deg;
+  }
+  55% {
+    rotate: -0.9deg;
+  }
+  80% {
+    rotate: 0.4deg;
+  }
+}
+@keyframes swing-odd {
+  25% {
+    rotate: -1.4deg;
+  }
+  55% {
+    rotate: 0.9deg;
+  }
+  80% {
+    rotate: -0.4deg;
+  }
+}
+@media print {
+  .menu {
+    display: none;
+  }
+}
