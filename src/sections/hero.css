@@ -1,0 +1,286 @@
+.hero {
+  --stage: max(100vw, calc(max(100svh, 600px) * 16 / 9));
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: #d8bf94;
+}
+
+/* La escena mantiene 16:9 para que el personaje quede siempre apoyado en el mismo lugar del piso. */
+.stage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--stage);
+  aspect-ratio: 16 / 9;
+}
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-character {
+  position: absolute;
+  left: 48.6%;
+  bottom: 4.6%;
+  aspect-ratio: 550 / 1122;
+  height: 74%;
+  transform-origin: 50% 100%;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+/* Capas del personaje: cuerpo, mano que gira desde la muñeca y puño por delante. */
+.stage-character img {
+  position: absolute;
+  max-width: none;
+}
+.character-body {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-character .character-hand {
+  left: 0.000%;
+  top: 24.955%;
+  width: 20.364%;
+  transform-origin: 67.857% 89.000%;
+  animation: wave 6.5s ease-in-out 0.7s infinite;
+}
+.stage-character .character-cuff {
+  left: 6.545%;
+  top: 37.433%;
+  width: 17.455%;
+}
+
+/* Hojas y luz: capas recortadas del mismo fondo. */
+.stage-plant,
+.stage-vine {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.stage-plant {
+  left: 0.000%;
+  top: 44.889%;
+  width: 11.250%;
+  transform-origin: 31% 100%;
+  animation: plant-sway 6s ease-in-out infinite alternate;
+}
+.stage-vine {
+  left: 76.000%;
+  top: 30.400%;
+  width: 4.000%;
+  transform-origin: 58% 0;
+  animation: vine-sway 5s ease-in-out infinite alternate;
+}
+.stage-leaf-shadow {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/scenes/estudio.webp') 0 0 / 100% 100%;
+  mask-image: radial-gradient(17% 26% at 18% 21%, #000 45%, transparent);
+  animation: shadow-drift 8s ease-in-out infinite alternate;
+}
+.stage-sun {
+  position: absolute;
+  left: 50%;
+  top: 78%;
+  width: 40%;
+  height: 22%;
+  background: radial-gradient(closest-side, rgb(255 214 120 / 0.9), rgb(255 214 120 / 0));
+  mix-blend-mode: soft-light;
+  animation: sun-glow 7s ease-in-out infinite alternate;
+}
+.stage-shadow {
+  position: absolute;
+  left: 51.5%;
+  bottom: 3.4%;
+  width: 19%;
+  height: 4.6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(84 44 20 / 0.85), rgb(84 44 20 / 0));
+  mix-blend-mode: multiply;
+}
+
+.hero-copy {
+  position: absolute;
+  z-index: 5;
+  left: calc(var(--stage) * 0.112);
+  top: 17%;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, min(7.2vw, 14svh), 8.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+}
+.hero-cta {
+  margin-top: 1.75rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: 99px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
+}
+.hero-cta:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .hero-cta:hover {
+    background: #1b39dc;
+    transform: translateY(-2px);
+  }
+  .hero-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+}
+.hero :focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@keyframes wave {
+  0%,
+  42%,
+  100% {
+    transform: rotate(0);
+  }
+  7%,
+  21%,
+  35% {
+    transform: rotate(-9deg);
+  }
+  14%,
+  28% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes plant-sway {
+  from {
+    transform: rotate(-0.7deg) skewX(-0.4deg);
+  }
+  to {
+    transform: rotate(1deg) skewX(0.7deg);
+  }
+}
+@keyframes vine-sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.8deg);
+  }
+}
+@keyframes shadow-drift {
+  from {
+    transform: translate(-0.25%, -0.2%);
+  }
+  to {
+    transform: translate(0.45%, 0.55%);
+  }
+}
+@keyframes sun-glow {
+  from {
+    opacity: 0.1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scaleY(1.007);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    --w: calc(max(100svh, 600px) * 0.62 * 16 / 9);
+    width: max(var(--w), 135vw);
+    left: calc(50vw - max(var(--w), 135vw) * 0.6);
+  }
+  .stage-bg {
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .hero-copy {
+    top: 84px;
+    left: 20px;
+    right: 20px;
+  }
+  .hero-title {
+    font-size: clamp(3rem, 15.5vw, 7rem);
+  }
+  .hero-cta {
+    margin-top: 1rem;
+  }
+}
+/* Celulares: fondo vertical propio, con la pared libre arriba para el texto. */
+@media (max-aspect-ratio: 5/8) {
+  .hero {
+    --stage-h: max(100svh, 720px, calc(100vw * 16 / 9));
+    min-height: 720px;
+  }
+  .stage {
+    left: 0;
+    width: calc(var(--stage-h) * 9 / 16);
+    aspect-ratio: 9 / 16;
+  }
+  .stage-bg {
+    mask-image: none;
+  }
+  .stage-plant {
+  left: 0.000%;
+  top: 62.750%;
+  width: 16.178%;
+  }
+  .stage-vine {
+  left: 62.400%;
+  top: 54.850%;
+  width: 6.311%;
+  }
+  .stage-leaf-shadow {
+    background-image: url('../assets/scenes/estudio-vertical.webp');
+    mask-image: radial-gradient(27% 15% at 13% 16%, #000 45%, transparent);
+  }
+  .stage-sun {
+    left: 15%;
+    top: 81%;
+    width: 75%;
+    height: 13%;
+  }
+  .stage-character {
+    left: 20%;
+    bottom: 6.5%;
+    height: 42.5%;
+  }
+  .stage-shadow {
+    left: 24%;
+    bottom: 5.7%;
+    width: 34%;
+    height: 2.4%;
+  }
+  .hero-copy {
+    top: 76px;
+  }
+  .hero-copy p {
+    line-height: 1.5;
+  }
+  .hero-title {
+    font-size: clamp(2.8rem, 14.5vw, 4.4rem);
+  }
+}
+@media (max-width: 640px) {
+  .hero-link {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage * {
+    animation: none !important;
+  }
+}
