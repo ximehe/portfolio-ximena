@@ -4,6 +4,7 @@ import character from '../assets/character/ximena-carta.webp'
 import doorTall from '../assets/scenes/entrada-vertical.webp'
 import door from '../assets/scenes/entrada.webp'
 import { links } from '../data/links'
+import Perch from '../effects/Perch'
 import './scene.css'
 import './contact.css'
 
@@ -61,6 +62,7 @@ export default function Contact() {
           )}
         </div>
         {sending && <span className="letter-star">✦</span>}
+        <Perch wide={[87.8, 53.2]} tall={[86.5, 64.4]} tilt={76} last />
       </div>
 
       <div className="scene-copy">

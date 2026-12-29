@@ -3,6 +3,9 @@ import character from '../assets/character/ximena-laptop.webp'
 import deskTall from '../assets/scenes/escritorio-vertical.webp'
 import desk from '../assets/scenes/escritorio.webp'
 import { projectsWith, skillGroups } from '../data/skills'
+import Perch from '../effects/Perch'
+import Wind from '../effects/Wind'
+import { deskPlants } from '../effects/plants'
 import './scene.css'
 import './skills.css'
 
@@ -17,6 +20,7 @@ export default function Skills() {
           <source media="(max-aspect-ratio: 1/1)" srcSet={deskTall} width={1125} height={2000} />
           <img className="scene-bg" src={desk} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
+        <Wind painting={deskPlants} className="scene-bg" />
         <span className="scene-leaf-shadow" />
         {/* La key reinicia la animación al cambiar de herramienta. */}
         {skill && (
@@ -48,6 +52,7 @@ export default function Skills() {
             loading="lazy"
           />
         </div>
+        <Perch wide={[76, 39.6]} tall={[56, 57.2]} tilt={74} />
       </div>
 
       <div className="scene-copy">

@@ -9,6 +9,7 @@ import gardenTall from '../assets/scenes/jardin-vertical.webp'
 import garden from '../assets/scenes/jardin.webp'
 import { journey } from '../data/journey'
 import { useWalk } from './useWalk'
+import Perch from '../effects/Perch'
 import './scene.css'
 import './journey.css'
 
@@ -42,6 +43,7 @@ export default function Journey() {
 
       <div className="walker" role="img" aria-label="Ilustración de Ximena caminando con una mochila por el jardín">
         <span className="walker-shadow" />
+        <Perch wide={[150, 22]} tall={[125, 6]} floating />
         <div className="walker-turn">
           <div className="walker-body">
             <img src={hair} alt="" />

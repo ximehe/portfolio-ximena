@@ -53,27 +53,7 @@
   width: 17.455%;
 }
 
-/* Hojas y luz: capas recortadas del mismo fondo. */
-.stage-plant,
-.stage-vine {
-  position: absolute;
-  max-width: none;
-  height: auto;
-}
-.stage-plant {
-  left: 0.000%;
-  top: 44.889%;
-  width: 11.250%;
-  transform-origin: 31% 100%;
-  animation: plant-sway 6s ease-in-out infinite alternate;
-}
-.stage-vine {
-  left: 76.000%;
-  top: 30.400%;
-  width: 4.000%;
-  transform-origin: 58% 0;
-  animation: vine-sway 5s ease-in-out infinite alternate;
-}
+/* Luz sobre la pared. */
 .stage-leaf-shadow {
   position: absolute;
   inset: 0;
@@ -111,7 +91,7 @@
 .hero-title {
   font-family: var(--font-display);
   font-size: clamp(3.71rem, min(8.35vw, 16.24svh), 9.74rem);
-  line-height: 0.94;
+  line-height: 0.8;
 }
 .hero-cta {
   display: inline-block;
@@ -158,22 +138,6 @@
   14%,
   28% {
     transform: rotate(3deg);
-  }
-}
-@keyframes plant-sway {
-  from {
-    transform: rotate(-0.7deg) skewX(-0.4deg);
-  }
-  to {
-    transform: rotate(1deg) skewX(0.7deg);
-  }
-}
-@keyframes vine-sway {
-  from {
-    transform: rotate(-1.6deg);
-  }
-  to {
-    transform: rotate(1.8deg);
   }
 }
 @keyframes shadow-drift {
@@ -232,16 +196,6 @@
   }
   .stage-bg {
     mask-image: none;
-  }
-  .stage-plant {
-  left: 0.000%;
-  top: 62.750%;
-  width: 16.178%;
-  }
-  .stage-vine {
-  left: 62.400%;
-  top: 54.850%;
-  width: 6.311%;
   }
   .stage-leaf-shadow {
     background-image: url('../assets/scenes/estudio-vertical.webp');

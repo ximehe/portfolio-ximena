@@ -1,0 +1,84 @@
+import deskBackTall from '../assets/scenes/escritorio-vertical-fondo.webp'
+import deskBack from '../assets/scenes/escritorio-fondo.webp'
+import studioBackTall from '../assets/scenes/estudio-vertical-fondo.webp'
+import studioBack from '../assets/scenes/estudio-fondo.webp'
+import wallBackTall from '../assets/scenes/galeria-vertical-fondo.webp'
+import wallBack from '../assets/scenes/galeria-fondo.webp'
+import cornerBackTall from '../assets/scenes/rincon-vertical-fondo.webp'
+import cornerBack from '../assets/scenes/rincon-fondo.webp'
+
+/**
+ * Dónde hay plantas en cada pintura, para que el viento las mueva.
+ * [x, y] es el punto fijo (la maceta), después medio ancho y alto, todo en % del dibujo.
+ * Un alto negativo es una planta que cuelga.
+ */
+export type Plant = [x: number, y: number, halfWidth: number, height: number]
+/** `back` trae dos imágenes apiladas: arriba lo que hay detrás de las plantas, abajo su silueta. */
+type View = { back: string; plants: Plant[] }
+export type Painting = { wide: View; tall: View }
+
+export const studioPlants: Painting = {
+  wide: {
+    back: studioBack,
+    plants: [
+      [4, 73, 11, 31],
+      [95.5, 86, 9, 19],
+      [79, 28, 4.5, 9],
+      [78.3, 25, 3.5, -20],
+      [94, 20, 6.5, 10],
+      [91.3, 22, 2.8, -20],
+    ],
+  },
+  tall: {
+    back: studioBackTall,
+    plants: [
+      [6, 77, 16, 16],
+      [92.5, 84.5, 11, 10.5],
+      [67, 54.5, 6, 6],
+      [65.5, 53, 5, -11],
+      [90, 51, 9, 7],
+      [86.5, 50, 3.6, -9],
+    ],
+  },
+}
+export const cornerPlants: Painting = {
+  wide: {
+    back: cornerBack,
+    plants: [
+      [30, 23, 4.5, 7],
+      [29.8, 23, 3, -13],
+      [19.5, 35, 4.8, 7],
+      [18.3, 35, 2.4, -14],
+      [30.5, 47.5, 3.6, 6.5],
+    ],
+  },
+  tall: {
+    back: cornerBackTall,
+    plants: [
+      [44, 50.5, 7, 5],
+      [43.5, 50.5, 4.5, -8],
+      [25, 57.5, 7, 5],
+      [22.5, 57, 3, -8],
+    ],
+  },
+}
+export const deskPlants: Painting = {
+  wide: {
+    back: deskBack,
+    plants: [
+      [94.2, 75, 6, 20],
+      [83.2, 54, 3, 5.5],
+    ],
+  },
+  tall: {
+    back: deskBackTall,
+    plants: [
+      [91, 77.5, 11, 12],
+      [71, 66, 6, 4],
+    ],
+  },
+}
+export const wallPlants: Painting = {
+  wide: { back: wallBack, plants: [[6, 71, 13, 48]] },
+  tall: { back: wallBackTall, plants: [[10.5, 70, 24, 29]] },
+}

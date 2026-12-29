@@ -1,13 +1,12 @@
 import body from '../assets/character/saludo-cuerpo.webp'
 import hand from '../assets/character/saludo-mano.webp'
 import cuff from '../assets/character/saludo-puno.webp'
-import vine from '../assets/scenes/estudio-enredadera.webp'
-import plant from '../assets/scenes/estudio-planta.webp'
-import vineTall from '../assets/scenes/estudio-vertical-enredadera.webp'
-import plantTall from '../assets/scenes/estudio-vertical-planta.webp'
 import studioTall from '../assets/scenes/estudio-vertical.webp'
 import studio from '../assets/scenes/estudio.webp'
 import { links } from '../data/links'
+import Perch from '../effects/Perch'
+import Wind from '../effects/Wind'
+import { studioPlants } from '../effects/plants'
 import './hero.css'
 
 const TALL = '(max-aspect-ratio: 5/8)'
@@ -20,15 +19,8 @@ export default function Hero() {
           <source media={TALL} srcSet={studioTall} width={1125} height={2000} />
           <img className="stage-bg" src={studio} width={2000} height={1125} alt="" fetchPriority="high" />
         </picture>
+        <Wind painting={studioPlants} className="stage-bg" />
         <span className="stage-leaf-shadow" />
-        <picture>
-          <source media={TALL} srcSet={plantTall} />
-          <img className="stage-plant" src={plant} alt="" />
-        </picture>
-        <picture>
-          <source media={TALL} srcSet={vineTall} />
-          <img className="stage-vine" src={vine} alt="" />
-        </picture>
         <span className="stage-sun" />
         <span className="stage-shadow" />
         <div className="stage-character">
@@ -42,6 +34,7 @@ export default function Hero() {
           <img className="character-hand" src={hand} alt="" />
           <img className="character-cuff" src={cuff} alt="" />
         </div>
+        <Perch wide={[17, 85]} tall={[14, 88]} tilt={62} />
       </div>
 
       <header className="relative z-10 flex items-center justify-between gap-4 py-5 pr-[calc(4vw+140px)] sm:pr-[calc(4vw+180px)] pl-5 sm:pl-[5vw] xl:pr-[5vw]">

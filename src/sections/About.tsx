@@ -2,6 +2,9 @@ import { useState } from 'react'
 import character from '../assets/character/ximena-sentada.webp'
 import cornerTall from '../assets/scenes/rincon-vertical.webp'
 import corner from '../assets/scenes/rincon.webp'
+import Perch from '../effects/Perch'
+import Wind from '../effects/Wind'
+import { cornerPlants } from '../effects/plants'
 import './scene.css'
 import './about.css'
 
@@ -15,6 +18,7 @@ export default function About() {
           <source media="(max-aspect-ratio: 1/1)" srcSet={cornerTall} width={1125} height={2000} />
           <img className="scene-bg" src={corner} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
+        <Wind painting={cornerPlants} className="scene-bg" />
         <span className="scene-leaf-shadow" />
         <span className={`about-glow ${lampOn ? 'is-on' : ''}`} />
         <button
@@ -38,6 +42,7 @@ export default function About() {
             <path d="M40 76C30 62 50 52 40 36S46 18 42 12" />
           </svg>
         </div>
+        <Perch wide={[43.5, 72.5]} tall={[67, 80]} tilt={-38} />
       </div>
 
       <div className="scene-copy">

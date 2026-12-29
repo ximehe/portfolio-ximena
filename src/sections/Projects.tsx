@@ -3,6 +3,9 @@ import character from '../assets/character/ximena-presentando.webp'
 import wallTall from '../assets/scenes/galeria-vertical.webp'
 import wall from '../assets/scenes/galeria.webp'
 import { type Project, type ProjectKind, projects } from '../data/projects'
+import Perch from '../effects/Perch'
+import Wind from '../effects/Wind'
+import { wallPlants } from '../effects/plants'
 import './projects.css'
 
 const kindLabels: Record<ProjectKind, string> = {
@@ -59,11 +62,12 @@ export default function Projects() {
       </div>
 
       <ul ref={gallery} className="gallery">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <li key={project.slug}>
             <button type="button" className="frame" onClick={() => open(project)} aria-haspopup="dialog">
               <span className="picture">
                 <Picture project={project} />
+                {index === 1 && <Perch wide={[90, 0]} tilt={70} />}
               </span>
               <span className="plaque">
                 <strong>{project.title}</strong>
@@ -79,6 +83,7 @@ export default function Projects() {
           <source media="(max-aspect-ratio: 1/1)" srcSet={wallTall} width={1125} height={2000} />
           <img className="projects-bg" src={wall} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
+        <Wind painting={wallPlants} className="projects-bg" />
         <span className="projects-shadow" />
         <img
           className="projects-character"
@@ -88,6 +93,7 @@ export default function Projects() {
           alt="Ilustración de Ximena presentando los cuadros de la pared"
           loading="lazy"
         />
+        <Perch wide={[88.5, 62.6]} tall={[88, 65.8]} tilt={80} />
       </div>
 
       <dialog

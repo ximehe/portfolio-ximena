@@ -1,0 +1,88 @@
+/*
+ * Profundidad: mientras un ambiente entra o sale, el dibujo se mueve más lento que el texto
+ * y el personaje un poco más rápido que el dibujo. Con el ambiente quieto, todo queda en su lugar.
+ * La anima el propio scroll, sin JavaScript. Si el navegador no la conoce, la página queda como siempre.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    :is(.hero, .scene, .projects, .journey) {
+      --far: 24svh;
+      --near: 6svh;
+      view-timeline: --room block;
+      /* "hidden" dejaría que el navegador desplace el dibujo por dentro. */
+      overflow: clip;
+    }
+    .projects {
+      --far: 14svh;
+    }
+
+    :is(.hero, .scene, .projects) :is(.stage, .scene-stage, .projects-stage) {
+      animation: depth-far linear both;
+      animation-timeline: --room;
+    }
+    :is(.hero, .scene, .projects) :is(.stage-shadow, .scene-shadow, .projects-shadow) {
+      animation: depth-near linear both;
+      animation-timeline: --room;
+    }
+    :is(.hero, .scene, .projects) :is(.stage-character, .scene-character, .projects-character) {
+      animation:
+        breathe 4.5s ease-in-out infinite,
+        depth-near linear both;
+      animation-timeline: auto, --room;
+    }
+
+    /* El jardín mide su propio scroll, y los carteles y la caminata van pegados al suelo. */
+    .journey {
+      overflow: visible;
+    }
+    .journey .journey-view {
+      view-timeline: none;
+    }
+    .journey .journey-view :is(.scene-stage, .signs, .walker) {
+      animation: depth-leave linear both;
+      animation-timeline: --room;
+    }
+    @media (max-aspect-ratio: 1/1) {
+      :is(.hero, .scene) {
+        --far: 14svh;
+        --near: 3svh;
+      }
+      .journey .journey-view :is(.scene-stage, .signs, .walker) {
+        animation: none;
+      }
+    }
+  }
+}
+
+@keyframes depth-far {
+  entry 0% {
+    translate: 0 calc(var(--far) * -1);
+  }
+  entry 100%,
+  exit 0% {
+    translate: 0 0;
+  }
+  exit 100% {
+    translate: 0 var(--far);
+  }
+}
+@keyframes depth-near {
+  entry 0% {
+    translate: 0 var(--near);
+  }
+  entry 100%,
+  exit 0% {
+    translate: 0 0;
+  }
+  exit 100% {
+    translate: 0 calc(var(--near) * -1);
+  }
+}
+@keyframes depth-leave {
+  exit 0% {
+    translate: 0 0;
+  }
+  exit 100% {
+    translate: 0 var(--far);
+  }
+}
