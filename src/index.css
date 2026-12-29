@@ -18,6 +18,16 @@
   }
 }
 
+/* Cursor propio: una hoja, y una hoja con brote sobre lo que se puede tocar. En pantallas táctiles no aparece. */
+:root {
+  cursor: url('./assets/cursor/cursor.png') 2 2, auto;
+  cursor: image-set(url('./assets/cursor/cursor.png') 1x, url('./assets/cursor/cursor@2x.png') 2x) 2 2, auto;
+}
+:is(a, button) {
+  cursor: url('./assets/cursor/cursor-enlace.png') 2 2, pointer;
+  cursor: image-set(url('./assets/cursor/cursor-enlace.png') 1x, url('./assets/cursor/cursor-enlace@2x.png') 2x) 2 2, pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

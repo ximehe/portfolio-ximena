@@ -44,7 +44,6 @@
   width: 7%;
   height: 10%;
   border-radius: 12px;
-  cursor: pointer;
 }
 .about-lamp:focus-visible {
   outline: 3px solid var(--color-accent);

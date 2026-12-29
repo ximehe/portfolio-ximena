@@ -102,7 +102,6 @@
   color: #fff;
   font-size: 1.08rem;
   font-weight: 600;
-  cursor: pointer;
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s;
 }
 .hero-cta:active {

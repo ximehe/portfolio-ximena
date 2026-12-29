@@ -1,9 +1,35 @@
 .projects {
   --wall: #e6cfa4;
-  --wood: linear-gradient(135deg, #b5713f, #8a5029 55%, #6f3d1e);
   position: relative;
   overflow: hidden;
   background: linear-gradient(#dcc094, var(--wall) 420px);
+}
+/* La madera cambia según el tipo de proyecto: nogal, roble claro o verde pintado. */
+.frame,
+.sheet {
+  --light: #b5713f;
+  --mid: #8a5029;
+  --dark: #6f3d1e;
+  --rim: clamp(9px, 1vw, 16px);
+  /* Corte en diagonal de las cuatro esquinas, veta y color. */
+  --cut: transparent calc(50% - 0.8px), #3a2113 calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px);
+  --wood:
+    linear-gradient(45deg, var(--cut)) 0 0 / var(--rim) var(--rim) no-repeat,
+    linear-gradient(135deg, var(--cut)) 100% 0 / var(--rim) var(--rim) no-repeat,
+    linear-gradient(135deg, var(--cut)) 0 100% / var(--rim) var(--rim) no-repeat,
+    linear-gradient(45deg, var(--cut)) 100% 100% / var(--rim) var(--rim) no-repeat,
+    repeating-linear-gradient(3deg, rgb(58 33 19 / 0.16) 0 1px, transparent 1px 4px, rgb(255 226 170 / 0.1) 4px 5px, transparent 5px 9px),
+    linear-gradient(135deg, var(--light), var(--mid) 55%, var(--dark));
+}
+:is(.frame, .sheet):is([data-kind='client'], [data-kind='brand']) {
+  --light: #e3b061;
+  --mid: #c18a3c;
+  --dark: #9a6325;
+}
+:is(.frame, .sheet)[data-kind='academic'] {
+  --light: #6f9164;
+  --mid: #4c6e49;
+  --dark: #365438;
 }
 .projects::before {
   content: '';
@@ -38,12 +64,12 @@
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(24, minmax(0, 1fr));
-  gap: clamp(36px, 4vw, 64px) clamp(12px, 1.6vw, 28px);
+  gap: clamp(52px, 5vw, 78px) clamp(12px, 1.6vw, 28px);
   align-items: start;
-  padding: clamp(36px, 4vw, 60px) 5vw 0;
+  padding: clamp(52px, 5vw, 76px) 5vw 0;
 }
 .gallery li:nth-child(1) { grid-column: span 14; }
-.gallery li:nth-child(2) { grid-column: span 10; }
+.gallery li:nth-child(2) { grid-column: span 10; align-self: center; }
 .gallery li:nth-child(n + 3) { grid-column: span 8; }
 .gallery li:nth-child(n + 6) { grid-column: span 5; }
 .gallery li:nth-child(6) { grid-column: 10 / span 5; }
@@ -53,17 +79,35 @@
   display: block;
   width: 100%;
   text-align: left;
-  cursor: pointer;
+  isolation: isolate;
+}
+/* Luz cálida sobre la pared: se enciende al acercarse. */
+.frame::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -56px -9% -4%;
+  background: radial-gradient(closest-side, rgb(255 246 214 / 0.95), rgb(255 246 214 / 0));
+  opacity: 0.35;
+  transition: opacity 0.5s;
+}
+.frame:focus-visible::after {
+  opacity: 1;
 }
 .picture {
   position: relative;
   display: block;
-  padding: clamp(7px, 0.8vw, 13px);
+  padding: var(--rim);
   border: 2px solid #3a2113;
   border-radius: 3px;
   background: var(--wood);
-  box-shadow: 0 14px 18px -8px rgb(84 44 20 / 0.5);
-  transform-origin: 50% -24px;
+  box-shadow:
+    inset 0 2px 0 rgb(255 232 186 / 0.45),
+    inset 0 -3px 0 rgb(58 33 19 / 0.28),
+    0 2px 0 #3a2113,
+    10px 18px 20px -8px rgb(84 44 20 / 0.55);
+  rotate: var(--tilt, 0deg);
+  transform-origin: 50% -28px;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Clavo: queda fijo en la pared mientras el cuadro se mueve. */
@@ -71,33 +115,116 @@
   content: '';
   position: absolute;
   left: 50%;
-  top: -15px;
-  width: 9px;
-  height: 9px;
-  margin-left: -4.5px;
+  top: -34px;
+  z-index: 1;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
   border: 2px solid #3a2113;
   border-radius: 50%;
-  background: #d6a552;
+  background: radial-gradient(circle at 35% 30%, #ffe3a0, #c78f38 70%);
+  box-shadow: 2px 3px 3px rgb(84 44 20 / 0.45);
 }
-.picture > img,
+.cord {
+  position: absolute;
+  left: 27%;
+  bottom: 100%;
+  width: 46%;
+  height: 28px;
+  overflow: visible;
+  fill: none;
+  stroke: #5b371f;
+  stroke-width: 2px;
+  filter: drop-shadow(3px 5px 2px rgb(84 44 20 / 0.35));
+}
+.cord path {
+  vector-effect: non-scaling-stroke;
+}
+/* Paspartú de cartón, con el corte biselado hacia la imagen. */
+.mat {
+  display: block;
+  padding: clamp(8px, 1.25vw, 20px);
+  border: 2px solid #3a2113;
+  background: linear-gradient(160deg, #fffaf0, #f3e6cb);
+  box-shadow: inset 5px 6px 7px -2px rgb(84 44 20 / 0.42);
+}
+.gallery li:nth-child(-n + 2) .mat {
+  padding: clamp(10px, 1.7vw, 28px);
+}
+.glass {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  outline: 3px solid #fffdf7;
+  box-shadow: 0 0 0 4px #c9ae80;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / 0.5) 46% 52%, transparent 53% 56%, rgb(255 255 255 / 0.35) 57% 59%, transparent 60%);
+  translate: -75% 0;
+}
+/* Pequeñas diferencias, como colgados a mano. */
+.gallery li:nth-child(3) { --tilt: -0.5deg; }
+.gallery li:nth-child(5) { --tilt: 0.6deg; }
+.gallery li:nth-child(6) { --tilt: 0.7deg; }
+.gallery li:nth-child(8) { --tilt: -0.8deg; }
+
+.vine {
+  position: absolute;
+  left: -3.5%;
+  top: -5%;
+  width: 46%;
+  aspect-ratio: 3 / 2;
+  pointer-events: none;
+}
+.vine.is-mirrored {
+  right: -4%;
+  left: auto;
+  scale: -1 1;
+}
+.vine svg {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: #3c5a2c;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+.vine-leaf {
+  position: absolute;
+  width: calc(10.5% * var(--size));
+  aspect-ratio: 0.643;
+  margin: calc(-15.7% * var(--size)) 0 0 calc(-9.1% * var(--size));
+  background: center / 100% 100% no-repeat;
+  filter: drop-shadow(1px 3px 2px rgb(58 33 19 / 0.4));
+  rotate: var(--turn);
+  transform-origin: 87% 96%;
+}
+.glass > img,
 .picture-title {
   display: grid;
   place-items: center;
   width: 100%;
   aspect-ratio: 16 / 9;
-  border: 2px solid #3a2113;
   background: #fff;
   object-fit: cover;
   object-position: left top;
 }
-.picture > .is-logo,
+.glass > .is-logo,
 .sheet-picture > .is-logo {
   padding: 6%;
   object-fit: contain;
   object-position: center;
 }
 .picture-title {
-  background: #2b4dff;
+  background:
+    radial-gradient(120% 90% at 20% 0, rgb(255 255 255 / 0.2), transparent 60%),
+    repeating-linear-gradient(-7deg, rgb(255 255 255 / 0.07) 0 5px, transparent 5px 13px, rgb(20 32 120 / 0.14) 13px 16px, transparent 16px 27px),
+    #2b4dff;
   color: #fff;
   font-family: var(--font-display);
   font-size: clamp(2.09rem, 3.94vw, 3.94rem);
@@ -108,6 +235,18 @@
   }
   .is-hung .picture {
     animation: hang 1.5s var(--wait) both;
+  }
+  .is-live .vine svg {
+    stroke-dashoffset: 1;
+  }
+  .is-live .vine-leaf {
+    scale: 0;
+  }
+  .is-hung .vine svg {
+    animation: vine-grow 1.5s 1s ease-out forwards;
+  }
+  .is-hung .vine-leaf {
+    animation: leaf-grow 0.6s calc(1.05s + var(--order) * 0.11s) cubic-bezier(0.34, 1.4, 0.64, 1) forwards;
   }
   .is-hung .plaque {
     animation: plaque-in 0.4s calc(var(--wait) + 0.45s) both;
@@ -141,7 +280,17 @@
     animation-timing-function: ease-in-out;
   }
   to {
-    rotate: 0deg;
+    rotate: var(--tilt, 0deg);
+  }
+}
+@keyframes vine-grow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes leaf-grow {
+  to {
+    scale: 1;
   }
 }
 @keyframes plaque-in {
@@ -150,9 +299,19 @@
   }
 }
 .plaque {
+  position: relative;
   display: block;
-  margin-top: 14px;
+  width: fit-content;
+  max-width: 100%;
+  margin: clamp(16px, 1.5vw, 24px) auto 0;
+  padding: 0.6rem 1.15rem 0.65rem;
+  border: 1.5px solid #3a2113;
+  border-radius: 2px;
+  background: linear-gradient(170deg, #fffaf0, #f6e9cf);
+  box-shadow: 3px 5px 8px -2px rgb(84 44 20 / 0.45);
   line-height: 1.35;
+  text-align: center;
+  rotate: -0.7deg;
 }
 .plaque strong {
   display: block;
@@ -160,6 +319,22 @@
   font-size: clamp(1.33rem, 1.74vw, 1.74rem);
   font-weight: 400;
   line-height: 1.15;
+}
+/* Cinta de papel que sostiene la etiqueta. */
+.plaque::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 46px;
+  height: 16px;
+  margin-left: -23px;
+  background: rgb(143 181 82 / 0.72);
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+  rotate: -2deg;
+}
+.gallery li:nth-child(even) .plaque {
+  rotate: 0.8deg;
 }
 .gallery li:nth-child(-n + 2) .plaque strong {
   font-size: clamp(1.74rem, 2.55vw, 2.55rem);
@@ -175,6 +350,13 @@
 @media (hover: hover) {
   .frame:hover .picture {
     transform: rotate(-1.3deg);
+  }
+  .frame:hover::after {
+    opacity: 1;
+  }
+  .frame:hover .glass::after {
+    translate: 75% 0;
+    transition: translate 0.9s ease-out;
   }
   .frame:hover strong {
     text-decoration: underline;
@@ -225,9 +407,9 @@
   max-width: none;
   max-height: calc(100dvh - 32px);
   margin: auto;
-  padding: clamp(8px, 1vw, 14px);
+  padding: var(--rim);
   border: 2px solid #3a2113;
-  border-radius: 6px;
+  border-radius: 3px;
   background: var(--wood);
   color: var(--color-ink);
   overflow: auto;
@@ -308,7 +490,6 @@
   height: 44px;
   border-radius: 50%;
   background: var(--color-ink);
-  cursor: pointer;
 }
 .sheet-close svg {
   width: 18px;
@@ -332,11 +513,12 @@
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-    gap: 44px 20px;
+    gap: 62px 20px;
     padding-inline: 20px;
   }
   .gallery li:nth-child(n) {
     grid-column: span 1;
+    align-self: start;
   }
   .gallery li:nth-child(-n + 3),
   .gallery li:last-child:nth-child(even) {
@@ -385,7 +567,8 @@
   .sheet[open] {
     animation: none;
   }
-  .picture {
+  .picture,
+  .frame:hover .glass::after {
     transition: none;
   }
 }

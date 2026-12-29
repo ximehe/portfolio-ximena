@@ -73,7 +73,6 @@
     min-height: 48px;
     margin-left: auto;
     padding: 0 20px;
-    cursor: pointer;
   }
   .menu-toggle svg {
     transition: rotate 0.2s;

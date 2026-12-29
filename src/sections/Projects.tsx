@@ -6,6 +6,7 @@ import { type Project, type ProjectKind, projects } from '../data/projects'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { wallPlants } from '../effects/plants'
+import Vine from './Vine'
 import './projects.css'
 
 const kindLabels: Record<ProjectKind, string> = {
@@ -64,9 +65,18 @@ export default function Projects() {
       <ul ref={gallery} className="gallery">
         {projects.map((project, index) => (
           <li key={project.slug}>
-            <button type="button" className="frame" onClick={() => open(project)} aria-haspopup="dialog">
+            <button type="button" className="frame" data-kind={project.kind} onClick={() => open(project)} aria-haspopup="dialog">
               <span className="picture">
-                <Picture project={project} />
+                <svg className="cord" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0 20L50 0L100 20" />
+                </svg>
+                <span className="mat">
+                  <span className="glass">
+                    <Picture project={project} />
+                  </span>
+                </span>
+                {index === 0 && <Vine />}
+                {index === 4 && <Vine mirrored />}
                 {index === 1 && <Perch wide={[90, 0]} tilt={70} />}
               </span>
               <span className="plaque">
@@ -99,6 +109,7 @@ export default function Projects() {
       <dialog
         ref={dialog}
         className="sheet"
+        data-kind={current.kind}
         aria-labelledby="sheet-title"
         onClick={(event) => event.target === event.currentTarget && event.currentTarget.close()}
       >
