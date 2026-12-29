@@ -1,0 +1,104 @@
+import ecommerceJap from '../assets/projects/ecommerce-jap.webp'
+import fingRide from '../assets/projects/fing-ride.webp'
+import guessNumber from '../assets/projects/guess-number.webp'
+import magnolias from '../assets/projects/magnolias.webp'
+import portfolio from '../assets/projects/portfolio.webp'
+import weatherApp from '../assets/projects/weather-app.webp'
+import ximedev from '../assets/projects/ximedev.webp'
+
+export type ProjectKind = 'client' | 'brand' | 'personal' | 'academic'
+
+export interface Project {
+  slug: string
+  title: string
+  kind: ProjectKind
+  description: string
+  technologies: string[]
+  image?: string
+  repository?: string
+  demo?: string
+  team?: boolean
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'magnolias',
+    title: 'Magnolias Cotillón',
+    kind: 'client',
+    description:
+      'Tienda online para un cliente real: diseño y desarrollo, gestión de productos y variantes, carrito de compras e integración con Supabase.',
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
+    image: magnolias,
+    demo: 'https://magnoliascotillon.com',
+  },
+  {
+    slug: 'ximedev',
+    title: 'XIME.DEV',
+    kind: 'brand',
+    description: 'El sitio de mi marca, donde ofrezco desarrollo web a pequeños negocios.',
+    technologies: ['React', 'TypeScript', 'Vite', 'CSS'],
+    image: ximedev,
+    demo: 'https://ximedev.app',
+  },
+  {
+    slug: 'weather-app',
+    title: 'Weather App',
+    kind: 'personal',
+    description:
+      'Condiciones actuales y pronóstico del clima de distintas ciudades, con datos de Open-Meteo.',
+    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Leaflet', 'Open-Meteo API'],
+    image: weatherApp,
+    repository: 'https://github.com/ximehe/bo-clima',
+    demo: 'https://bo-clima.vercel.app/',
+  },
+  {
+    slug: 'spendly',
+    title: 'Spendly',
+    kind: 'personal',
+    description: 'Aplicación web para registrar y visualizar gastos de forma simple.',
+    technologies: ['TypeScript', 'Vite', 'CSS'],
+    repository: 'https://github.com/ximehe/spendly',
+  },
+  {
+    slug: 'guess-the-number',
+    title: 'Guess the Number',
+    kind: 'personal',
+    description:
+      'Juego web para adivinar un número secreto con pistas que indican qué tan cerca estás.',
+    technologies: ['JavaScript', 'HTML', 'CSS'],
+    image: guessNumber,
+    repository: 'https://github.com/ximehe/numFounder',
+  },
+  {
+    slug: 'portfolio-anterior',
+    title: 'Portfolio anterior',
+    kind: 'personal',
+    description: 'La primera versión de mi portfolio.',
+    technologies: ['React', 'JavaScript', 'Vite', 'CSS'],
+    image: portfolio,
+    repository: 'https://github.com/ximehe/portfolio',
+    demo: 'https://ximena-hernandez-portfolio.vercel.app/',
+  },
+  {
+    slug: 'ecommerce-jap',
+    title: 'E-commerce, Jóvenes a Programar',
+    kind: 'academic',
+    team: true,
+    description: 'Tienda online desarrollada en equipo durante Jóvenes a Programar.',
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    image: ecommerceJap,
+    repository: 'https://github.com/ximehe/Proyecto-e-commerce-JAP',
+    demo: 'https://proyecto-e-commerce-jap.vercel.app/login.html',
+  },
+  {
+    slug: 'fing-ride-sharing',
+    title: 'Fing Ride Sharing',
+    kind: 'academic',
+    team: true,
+    description:
+      'Gestión de usuarios y viajes, desarrollada en equipo con programación orientada a objetos, estructuras de datos y patrones de diseño.',
+    technologies: ['C++', 'POO', 'Git'],
+    image: fingRide,
+    repository: 'https://gitlab.fing.edu.uy/santiago.montero/aplicacion-de-gestion-de-viajes-c',
+  },
+]

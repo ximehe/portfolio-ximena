@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-serif: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --color-accent: #2b4dff;
+  --color-paper: #fff9ef;
+  --color-ink: #2b2f45;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
