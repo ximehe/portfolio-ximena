@@ -8,6 +8,7 @@ import Menu from './sections/Menu'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
 import './sections/depth.css'
+import './night.css'
 
 export default function App() {
   useLeaf()

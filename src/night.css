@@ -1,0 +1,149 @@
+/*
+ * De noche: las pinturas tienen su versión nocturna y acá cambia el resto.
+ * Los fondos planos son los colores del día pasados por la misma luz que las pinturas.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+}
+
+[data-light='noche'] {
+  --night-ink: #fbeed3;
+  --night-focus: #b9c5ff;
+
+  /* Textos sobre la pared */
+  .hero,
+  .scene-copy,
+  .projects-head {
+    color: var(--night-ink);
+  }
+  .hero-link,
+  .sign {
+    color: var(--color-ink);
+  }
+  :is(.hero, .scene, .projects) :focus-visible {
+    outline-color: var(--night-focus);
+  }
+
+  /* Fondos */
+  .hero {
+    background: #4f3b31;
+  }
+  .scene {
+    background: #503b30;
+  }
+  .projects {
+    --wall: #523d34;
+    background: linear-gradient(#503b31, var(--wall) 420px);
+  }
+  .journey-view {
+    background: #1d2e54;
+  }
+  .contact {
+    background: #263452;
+  }
+  .scene::before,
+  .projects::before {
+    filter: brightness(0.5);
+  }
+
+  /* Lo que era del sol */
+  .stage-leaf-shadow,
+  .stage-sun,
+  .scene-leaf-shadow {
+    display: none;
+  }
+
+  /* El personaje y los objetos reciben menos luz */
+  .stage-character,
+  .scene-character,
+  .projects-character {
+    filter: brightness(0.74) saturate(0.92);
+  }
+  .walker-turn,
+  .contact .scene-character {
+    filter: brightness(0.68) saturate(0.75);
+  }
+  .perch,
+  .leaf.is-flying {
+    filter: brightness(0.8);
+  }
+  .board-tools,
+  .tool-note,
+  .sign,
+  .menu {
+    filter: brightness(0.86);
+  }
+  .picture,
+  .plaque {
+    filter: brightness(0.8);
+  }
+  .frame:is(:hover, :focus-visible) :is(.picture, .plaque),
+  .gallery:has([data-lit='false']) [data-lit='true'] :is(.picture, .plaque) {
+    filter: none;
+  }
+  .frame::after {
+    background: radial-gradient(closest-side, rgb(255 205 130 / 0.55), rgb(255 205 130 / 0));
+  }
+  .hero header nav {
+    background: rgb(220 204 176 / 0.92);
+  }
+
+  .sign::after,
+  .signs::before {
+    background: linear-gradient(90deg, #6e4a35, #4b3023);
+  }
+
+  /* La lámpara del rincón ilumina de verdad: aclara todo lo que tiene cerca. */
+  .about-glow {
+    left: 5%;
+    top: -14%;
+    width: 70%;
+    background: radial-gradient(
+      closest-side,
+      rgb(192 178 132 / 0.95),
+      rgb(142 126 82 / 0.82) 18%,
+      rgb(112 92 54 / 0.6) 42%,
+      rgb(66 48 24 / 0.3) 70%,
+      transparent
+    );
+  }
+  .about-glow.is-on {
+    mix-blend-mode: color-dodge;
+  }
+  .about-glow.is-on ~ .scene-character {
+    filter: brightness(0.94) sepia(0.14);
+  }
+
+  /* Contacto: los iconos oscuros se aclaran para verse sobre la pared. */
+  .contact-links .logo {
+    padding: 4px;
+    border-radius: 8px;
+    background: var(--night-ink);
+  }
+  .contact-links a:hover strong {
+    color: var(--night-ink);
+  }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  [data-light='noche'] {
+    .scene {
+      background: #4f382c;
+    }
+    .skills {
+      background: #513d35;
+    }
+    .journey-view {
+      background: linear-gradient(#1b2d53, #203157);
+    }
+    .contact {
+      background: #263452;
+    }
+    .about-glow {
+      left: -20%;
+      top: 15%;
+      width: 162%;
+    }
+  }
+}

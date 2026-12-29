@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import character from '../assets/character/ximena-presentando.webp'
+import wallNightTall from '../assets/scenes/galeria-vertical-noche.webp'
 import wallTall from '../assets/scenes/galeria-vertical.webp'
+import wallNight from '../assets/scenes/galeria-noche.webp'
 import wall from '../assets/scenes/galeria.webp'
 import { type Text, useLang } from '../data/lang'
+import { useNight } from '../data/night'
 import { type Project, type ProjectKind, projects } from '../data/projects'
 import { projectsWith } from '../data/skills'
 import Perch from '../effects/Perch'
@@ -25,6 +28,7 @@ function Picture({ project }: { project: Project }) {
 
 export default function Projects({ tool, onClear }: { tool: string; onClear: () => void }) {
   const { t, nameOf } = useLang()
+  const night = useNight()
   const dialog = useRef<HTMLDialogElement>(null)
   const gallery = useRef<HTMLUListElement>(null)
   const [current, setCurrent] = useState(projects[0])
@@ -110,8 +114,8 @@ export default function Projects({ tool, onClear }: { tool: string; onClear: () 
 
       <div className="projects-stage">
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={wallTall} width={1125} height={2000} />
-          <img className="projects-bg" src={wall} width={2000} height={1125} alt="" loading="lazy" />
+          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? wallNightTall : wallTall} width={1125} height={2000} />
+          <img className="projects-bg" src={night ? wallNight : wall} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
         <Wind painting={wallPlants} className="projects-bg" />
         <span className="projects-shadow" />

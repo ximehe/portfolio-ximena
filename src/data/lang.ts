@@ -1,36 +1,13 @@
-import { useSyncExternalStore } from 'react'
+import { createSetting } from './setting'
 
 export type Lang = 'es' | 'en'
 /** Un texto en sus dos idiomas: español e inglés. */
 export type Text = [es: string, en: string]
 
-const KEY = 'idioma'
-const listeners = new Set<() => void>()
-let current: Lang = 'es'
-try {
-  if (localStorage.getItem(KEY) === 'en') current = 'en'
-} catch {
-  // Sin permiso para guardar, la página abre siempre en español.
-}
-document.documentElement.lang = current
-
-export function setLang(lang: Lang) {
-  current = lang
+const setting = createSetting<Lang>('idioma', ['es', 'en'], (lang) => {
   document.documentElement.lang = lang
-  try {
-    localStorage.setItem(KEY, lang)
-  } catch {
-    // Vale solo para esta visita.
-  }
-  for (const listener of listeners) listener()
-}
-
-function subscribe(listener: () => void) {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
+})
+export const setLang = setting.set
 
 /** Nombres de tecnologías y proyectos que cambian en inglés. */
 const englishNames: Record<string, string> = {
@@ -42,7 +19,7 @@ const englishNames: Record<string, string> = {
 }
 
 export function useLang() {
-  const lang = useSyncExternalStore(subscribe, () => current)
+  const lang = setting.use()
   return {
     lang,
     t: <T,>(es: T, en: T) => (lang === 'es' ? es : en),

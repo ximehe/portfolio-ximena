@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { setLang, type Text, useLang } from '../data/lang'
+import { setNight, useNight } from '../data/night'
 import './menu.css'
 
 const rooms: { id: string; name: Text }[] = [
@@ -14,6 +15,7 @@ const rooms: { id: string; name: Text }[] = [
 
 export default function Menu() {
   const { lang, t } = useLang()
+  const night = useNight()
   const menu = useRef<HTMLElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
   const [current, setCurrent] = useState(0)
@@ -91,6 +93,24 @@ export default function Menu() {
             <span aria-hidden="true" data-on={lang === 'en'}>
               EN
             </span>
+          </button>
+          <button
+            type="button"
+            className="menu-light"
+            aria-label={t('Modo noche', 'Night mode')}
+            aria-pressed={night}
+            onClick={() => setNight(!night)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {night ? (
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" />
+              ) : (
+                <>
+                  <circle cx="12" cy="12" r="4.5" />
+                  <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+                </>
+              )}
+            </svg>
           </button>
         </li>
       </ul>

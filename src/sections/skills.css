@@ -64,6 +64,7 @@
   left: calc(var(--shift) + var(--stage) * 0.056);
   top: auto;
   bottom: calc(var(--stage) * 0.466);
+  max-width: none;
 }
 .skills .scene-copy h2 {
   margin: 0;

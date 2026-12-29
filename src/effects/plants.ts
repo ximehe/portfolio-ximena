@@ -1,11 +1,20 @@
+import boardBackLongNight from '../assets/scenes/tablero-largo-noche-fondo.webp'
 import boardBackLong from '../assets/scenes/tablero-largo-fondo.webp'
+import boardBackTallNight from '../assets/scenes/tablero-vertical-noche-fondo.webp'
 import boardBackTall from '../assets/scenes/tablero-vertical-fondo.webp'
+import boardBackNight from '../assets/scenes/tablero-noche-fondo.webp'
 import boardBack from '../assets/scenes/tablero-fondo.webp'
+import studioBackTallNight from '../assets/scenes/estudio-vertical-noche-fondo.webp'
 import studioBackTall from '../assets/scenes/estudio-vertical-fondo.webp'
+import studioBackNight from '../assets/scenes/estudio-noche-fondo.webp'
 import studioBack from '../assets/scenes/estudio-fondo.webp'
+import wallBackTallNight from '../assets/scenes/galeria-vertical-noche-fondo.webp'
 import wallBackTall from '../assets/scenes/galeria-vertical-fondo.webp'
+import wallBackNight from '../assets/scenes/galeria-noche-fondo.webp'
 import wallBack from '../assets/scenes/galeria-fondo.webp'
+import cornerBackTallNight from '../assets/scenes/rincon-vertical-noche-fondo.webp'
 import cornerBackTall from '../assets/scenes/rincon-vertical-fondo.webp'
+import cornerBackNight from '../assets/scenes/rincon-noche-fondo.webp'
 import cornerBack from '../assets/scenes/rincon-fondo.webp'
 
 /**
@@ -15,13 +24,14 @@ import cornerBack from '../assets/scenes/rincon-fondo.webp'
  */
 export type Plant = [x: number, y: number, halfWidth: number, height: number]
 /** `back` trae dos imágenes apiladas: arriba lo que hay detrás de las plantas, abajo su silueta. */
-type View = { back: string; plants: Plant[] }
+type View = { back: string; nightBack: string; plants: Plant[] }
 /** `long` es para una pintura vertical muy alargada, si la escena tiene una. */
 export type Painting = { wide: View; tall: View; long?: View }
 
 export const studioPlants: Painting = {
   wide: {
     back: studioBack,
+    nightBack: studioBackNight,
     plants: [
       [4, 73, 11, 31],
       [95.5, 86, 9, 19],
@@ -33,6 +43,7 @@ export const studioPlants: Painting = {
   },
   tall: {
     back: studioBackTall,
+    nightBack: studioBackTallNight,
     plants: [
       [6, 77, 16, 16],
       [92.5, 84.5, 11, 10.5],
@@ -46,6 +57,7 @@ export const studioPlants: Painting = {
 export const cornerPlants: Painting = {
   wide: {
     back: cornerBack,
+    nightBack: cornerBackNight,
     plants: [
       [30, 23, 4.5, 7],
       [29.8, 23, 3, -13],
@@ -56,6 +68,7 @@ export const cornerPlants: Painting = {
   },
   tall: {
     back: cornerBackTall,
+    nightBack: cornerBackTallNight,
     plants: [
       [44, 50.5, 7, 5],
       [43.5, 50.5, 4.5, -8],
@@ -67,15 +80,16 @@ export const cornerPlants: Painting = {
 export const boardPlants: Painting = {
   wide: {
     back: boardBack,
+    nightBack: boardBackNight,
     plants: [
       [94.2, 74.5, 6, 19.5],
       [83.1, 54.6, 3, 6],
     ],
   },
-  tall: { back: boardBackTall, plants: [[92, 72.4, 12, 14.5]] },
-  long: { back: boardBackLong, plants: [[92, 81.5, 12, 9.8]] },
+  tall: { back: boardBackTall, nightBack: boardBackTallNight, plants: [[92, 72.4, 12, 14.5]] },
+  long: { back: boardBackLong, nightBack: boardBackLongNight, plants: [[92, 81.5, 12, 9.8]] },
 }
 export const wallPlants: Painting = {
-  wide: { back: wallBack, plants: [[6, 71, 13, 48]] },
-  tall: { back: wallBackTall, plants: [[10.5, 70, 24, 29]] },
+  wide: { back: wallBack, nightBack: wallBackNight, plants: [[6, 71, 13, 48]] },
+  tall: { back: wallBackTall, nightBack: wallBackTallNight, plants: [[10.5, 70, 24, 29]] },
 }

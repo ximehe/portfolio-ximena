@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useNight } from '../data/night'
 import type { Painting } from './plants'
 
 const MAX = 12
@@ -80,6 +81,14 @@ function compile(gl: WebGL2RenderingContext) {
  */
 export default function Wind({ painting, className }: { painting: Painting; className: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
+  const night = useNight()
+  const dark = useRef(night)
+
+  // Al cambiar entre día y noche se esconde hasta volver a dibujarse: mientras, se ve la imagen nueva.
+  useLayoutEffect(() => {
+    dark.current = night
+    canvas.current!.style.opacity = '0'
+  }, [night])
 
   useEffect(() => {
     const node = canvas.current!
@@ -117,11 +126,12 @@ export default function Wind({ painting, className }: { painting: Painting; clas
         }
       }
       if (!program) return false
-      // La imagen cambia al girar el celular: ahí se cargan sus propias plantas.
+      // La imagen cambia al girar el celular o al hacerse de noche: ahí se cargan sus propias plantas.
       if (source !== image.currentSrc) {
         const ratio = image.naturalHeight / image.naturalWidth
         view = ratio > 2 && painting.long ? painting.long : ratio > 1 ? painting.tall : painting.wide
-        if (back.getAttribute('src') !== view.back) back.src = view.back
+        const behind = dark.current ? view.nightBack : view.back
+        if (back.getAttribute('src') !== behind) back.src = behind
         if (!back.complete || !back.naturalWidth) return false
         source = image.currentSrc
         for (const [unit, picture] of [image, back].entries()) {
@@ -166,6 +176,7 @@ export default function Wind({ painting, className }: { painting: Painting; clas
       )
       gl.uniform1f(gl.getUniformLocation(program, 'time'), (now / 1000) % 3600)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+      node.style.opacity = ''
     }
 
     function push(spring: { speed: number }, force: number) {

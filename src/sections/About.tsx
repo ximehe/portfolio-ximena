@@ -1,8 +1,11 @@
 import { useState } from 'react'
 import character from '../assets/character/ximena-sentada.webp'
+import cornerNightTall from '../assets/scenes/rincon-vertical-noche.webp'
 import cornerTall from '../assets/scenes/rincon-vertical.webp'
+import cornerNight from '../assets/scenes/rincon-noche.webp'
 import corner from '../assets/scenes/rincon.webp'
 import { useLang } from '../data/lang'
+import { useNight } from '../data/night'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { cornerPlants } from '../effects/plants'
@@ -11,14 +14,17 @@ import './about.css'
 
 export default function About() {
   const { t } = useLang()
-  const [lampOn, setLampOn] = useState(false)
+  const night = useNight()
+  // De noche arranca prendida; si alguien la toca, queda como la dejó.
+  const [lamp, setLamp] = useState<boolean>()
+  const lampOn = lamp ?? night
 
   return (
     <section id="sobre-mi" className="scene about" aria-labelledby="about-title">
       <div className="scene-stage">
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={cornerTall} width={1125} height={2000} />
-          <img className="scene-bg" src={corner} width={2000} height={1125} alt="" loading="lazy" />
+          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? cornerNightTall : cornerTall} width={1125} height={2000} />
+          <img className="scene-bg" src={night ? cornerNight : corner} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
         <Wind painting={cornerPlants} className="scene-bg" />
         <span className="scene-leaf-shadow" />
@@ -28,7 +34,7 @@ export default function About() {
           className="about-lamp"
           aria-label={t('Luz de la lámpara', 'Lamp light')}
           aria-pressed={lampOn}
-          onClick={() => setLampOn((on) => !on)}
+          onClick={() => setLamp(!lampOn)}
         />
         <span className="scene-shadow" />
         <div className="scene-character">

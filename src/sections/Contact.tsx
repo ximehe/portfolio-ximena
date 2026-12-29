@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import emptyHands from '../assets/character/carta-vacia.webp'
 import character from '../assets/character/ximena-carta.webp'
+import doorNightTall from '../assets/scenes/entrada-vertical-noche.webp'
 import doorTall from '../assets/scenes/entrada-vertical.webp'
+import doorNight from '../assets/scenes/entrada-noche.webp'
 import door from '../assets/scenes/entrada.webp'
 import { copyText } from '../data/copyText'
 import { type Text, useLang } from '../data/lang'
+import { useNight } from '../data/night'
 import { links } from '../data/links'
 import Perch from '../effects/Perch'
 import Logo from './Logo'
@@ -25,6 +28,7 @@ const messages: Record<string, Text> = {
 
 export default function Contact() {
   const { t } = useLang()
+  const night = useNight()
   const [message, setMessage] = useState('')
   const [sending, setSending] = useState(false)
 
@@ -42,8 +46,8 @@ export default function Contact() {
     <section id="contacto" className="scene contact" aria-labelledby="contact-title">
       <div className="scene-stage">
         <picture>
-          <source media="(max-aspect-ratio: 1/1)" srcSet={doorTall} width={1125} height={2000} />
-          <img className="scene-bg" src={door} width={2000} height={1125} alt="" loading="lazy" />
+          <source media="(max-aspect-ratio: 1/1)" srcSet={night ? doorNightTall : doorTall} width={1125} height={2000} />
+          <img className="scene-bg" src={night ? doorNight : door} width={2000} height={1125} alt="" loading="lazy" />
         </picture>
         <span className="scene-leaf-shadow" />
         <span className="scene-shadow" />
