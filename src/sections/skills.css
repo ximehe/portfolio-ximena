@@ -99,7 +99,7 @@
   background: linear-gradient(90deg, #f3efe6, #9c948a);
   translate: -50% 0;
 }
-.skill-logo {
+.tool .logo {
   flex: none;
   width: calc(var(--u) * var(--logo));
   height: calc(var(--u) * var(--logo));
@@ -110,7 +110,7 @@
   color: #fff;
   animation: tool-swing 0.9s ease-out;
 }
-.tool[aria-pressed='true'] .skill-logo {
+.tool[aria-pressed='true'] .logo {
   background: #fff;
   box-shadow: 0 0 0 calc(var(--u) * 4) #fff;
   scale: 0.86;

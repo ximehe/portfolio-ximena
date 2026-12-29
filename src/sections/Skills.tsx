@@ -3,30 +3,13 @@ import character from '../assets/character/ximena-laptop.webp'
 import boardLong from '../assets/scenes/tablero-largo.webp'
 import boardTall from '../assets/scenes/tablero-vertical.webp'
 import board from '../assets/scenes/tablero.webp'
-import { logos } from '../data/logos'
 import { boardColumns, boardRows, projectsWith, skillGroups } from '../data/skills'
 import Perch from '../effects/Perch'
 import Wind from '../effects/Wind'
 import { boardPlants } from '../effects/plants'
+import Logo from './Logo'
 import './scene.css'
 import './skills.css'
-
-function SkillLogo({ name }: { name: string }) {
-  const logo = logos[name]
-  if (!logo) return null
-  const { viewBox, color, path, under, outline } = logo
-  return (
-    <svg className="skill-logo" viewBox={viewBox} aria-hidden="true">
-      {under && <path d={under.path} fill={under.color} />}
-      <path
-        d={path}
-        {...(outline
-          ? { fill: 'none', stroke: color, strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }
-          : { fill: color })}
-      />
-    </svg>
-  )
-}
 
 /** `onShow` avisa qué herramienta iluminar en Mis proyectos. */
 export default function Skills({ onShow }: { onShow: (skill: string) => void }) {
@@ -62,7 +45,7 @@ export default function Skills({ onShow }: { onShow: (skill: string) => void }) 
                   {group.skills.map((name) => (
                     <li key={name}>
                       <button type="button" className="tool" aria-pressed={name === skill} onClick={() => pick(name)}>
-                        <SkillLogo name={name} />
+                        <Logo name={name} />
                         <span>{name}</span>
                       </button>
                     </li>

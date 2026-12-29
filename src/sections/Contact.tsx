@@ -5,6 +5,7 @@ import doorTall from '../assets/scenes/entrada-vertical.webp'
 import door from '../assets/scenes/entrada.webp'
 import { links } from '../data/links'
 import Perch from '../effects/Perch'
+import Logo from './Logo'
 import './scene.css'
 import './contact.css'
 
@@ -81,8 +82,11 @@ export default function Contact() {
           {channels.map((channel) => (
             <li key={channel.name}>
               <a href={channel.href} target="_blank" rel="noopener noreferrer">
-                <strong>{channel.name}</strong>
-                <span>{channel.detail}</span>
+                <Logo name={channel.name} />
+                <span>
+                  <strong>{channel.name}</strong>
+                  {channel.detail}
+                </span>
               </a>
             </li>
           ))}

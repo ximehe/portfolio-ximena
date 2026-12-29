@@ -123,14 +123,21 @@
 }
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2rem;
+  grid-template-columns: repeat(2, max-content);
+  column-gap: clamp(0.9rem, 6vw - 2.2rem, 5rem);
   margin-top: 0.4rem;
 }
 .contact-links a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 3vw, 0.8rem);
   padding: 0.6rem 0;
   line-height: 1.3;
+}
+.contact-links .logo {
+  flex: none;
+  width: clamp(2rem, 2.6vw, 2.5rem);
+  aspect-ratio: 1;
 }
 .contact-links strong {
   display: block;
