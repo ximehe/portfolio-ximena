@@ -101,7 +101,7 @@ export default function Contact() {
         <ul className="contact-links">
           {channels.map((channel) => (
             <li key={channel.name}>
-              <a href={channel.href} target="_blank" rel="noopener noreferrer">
+              <a href={typeof channel.href === 'string' ? channel.href : t(...channel.href)} target="_blank" rel="noopener noreferrer">
                 <Logo name={channel.name} />
                 <span>
                   <strong>{channel.name === 'Mi CV' ? t('Mi CV', 'My CV') : channel.name}</strong>

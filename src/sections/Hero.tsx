@@ -54,7 +54,7 @@ export default function Hero() {
         <nav aria-label={t('Enlaces', 'Links')} className="hidden items-center gap-6 rounded-full bg-[#fbeed3]/90 px-5 py-2 font-semibold sm:flex">
           <a className="hero-link" href={links.github}>GitHub</a>
           <a className="hero-link" href={links.linkedin}>LinkedIn</a>
-          <a className="hero-link" href={links.cv} download>CV</a>
+          <a className="hero-link" href={t(...links.cv)} download>CV</a>
         </nav>
       </header>
 
