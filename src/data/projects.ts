@@ -3,6 +3,7 @@ import fingRide from '../assets/projects/fing-ride.webp'
 import guessNumber from '../assets/projects/guess-number.webp'
 import magnolias from '../assets/projects/magnolias.webp'
 import portfolio from '../assets/projects/portfolio.webp'
+import spendly from '../assets/projects/spendly.webp'
 import weatherApp from '../assets/projects/weather-app.webp'
 import ximedev from '../assets/projects/ximedev.webp'
 import type { Text } from './lang'
@@ -81,7 +82,9 @@ export const projects: Project[] = [
       'Web app to record and visualize expenses in a simple way.',
     ],
     technologies: ['TypeScript', 'HTML', 'CSS', 'Vite'],
+    image: spendly,
     repository: 'https://github.com/ximehe/spendly',
+    demo: 'https://spendly-xime.vercel.app',
   },
   {
     slug: 'guess-the-number',
